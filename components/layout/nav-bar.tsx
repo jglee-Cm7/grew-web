@@ -248,75 +248,40 @@ export function Navbar() {
         <div className="px-8 py-12">
           {/* Menu grid */}
           <div className="grid grid-cols-2 gap-x-8 gap-y-12">
-            {/* 그루 소개 Section */}
-            <div>
-              <h2 className="mb-6 text-xl font-bold">{navItems[0].name}</h2>
-              <ul className="space-y-4">
-                {navItems[0].subPages.map((subPage, index) => (
-                  <li key={index}>
-                    <Link
-                      href={subPage.href}
-                      className="block text-gray-700"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      {subPage.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* 그루 사역 Section */}
-            <div>
-              <h2 className="mb-6 text-xl font-bold">{navItems[1].name}</h2>
-              <ul className="space-y-4">
-                {navItems[1].subPages.map((subPage, index) => (
-                  <li key={index}>
-                    <Link
-                      href={subPage.href}
-                      className="block text-gray-700"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      {subPage.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* 자료실 Section */}
-            <div>
-              <h2 className="mb-6 text-xl font-bold">{navItems[2].name}</h2>
-              <ul className="space-y-4">
-                {navItems[2].subPages.map((subPage, index) => (
-                  <li key={index}>
-                    <Link
-                      href={subPage.href}
-                      className="block text-gray-700"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      {subPage.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* 교회 찾기 Section */}
-            <div>
-              <Link href="/locations" onClick={() => setIsMenuOpen(false)}>
-                <h2 className="mb-6 text-xl font-bold text-gray-700 hover:text-green-600">
-                  {navItems[2].name}
-                </h2>
-              </Link>
-            </div>
-
-            {/* 문의하기 Section */}
-            <div className="col-span-2">
-              <h2 className="mb-6 text-xl font-bold text-gray-700 hover:text-green-600">
-                {navItems[2].name}
-              </h2>
-            </div>
+            {navItems.map((item, index) =>
+              item.subPages.length > 0 ? (
+                <div key={index}>
+                  <h2 className="mb-6 text-xl font-bold">{item.name}</h2>
+                  <ul className="space-y-4">
+                    {item.subPages.map((subPage, subIndex) => (
+                      <li key={subIndex}>
+                        <Link
+                          href={subPage.href}
+                          className="block text-gray-700"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          {subPage.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : item.href ? (
+                <div key={index}>
+                  <Link href={item.href} onClick={() => setIsMenuOpen(false)}>
+                    <h2 className="mb-6 text-xl font-bold text-gray-700 hover:text-green-600">
+                      {item.name}
+                    </h2>
+                  </Link>
+                </div>
+              ) : (
+                <div key={index}>
+                  <h2 className="mb-6 text-xl font-bold text-gray-700 hover:text-green-600">
+                    {item.name}
+                  </h2>
+                </div>
+              ),
+            )}
           </div>
 
           {/* Horizontal divider */}
