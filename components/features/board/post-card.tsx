@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Clock } from "lucide-react";
-import type { PostListItem } from "@/lib/sanity";
+import { formatDate } from "@/lib/format";
+import type { PostListItem } from "@/lib/sanity/types";
+import { boardPostHref } from "./href";
 
 interface PostCardProps {
   post: PostListItem;
@@ -8,17 +10,11 @@ interface PostCardProps {
 }
 
 export function PostCard({ post, categorySlug }: PostCardProps) {
-  const formattedDate = new Date(post.publishedAt).toLocaleDateString("ko-KR", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  });
-
   return (
     <article className="border-b border-gray-200 transition-colors hover:bg-gray-50">
       <Link
-        href={`/board/${categorySlug}/${post.slug.current}`}
-        className="block py-6"
+        href={boardPostHref(categorySlug, post.slug.current)}
+        className="group block py-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-green-600"
       >
         <div className="flex items-start gap-2">
           {post.featured && (
@@ -40,7 +36,9 @@ export function PostCard({ post, categorySlug }: PostCardProps) {
         <div className="mt-3 flex items-center gap-4 text-xs text-gray-500">
           <div className="flex items-center gap-1">
             <Clock className="h-3.5 w-3.5" />
-            <time dateTime={post.publishedAt}>{formattedDate}</time>
+            <time dateTime={post.publishedAt}>
+              {formatDate(post.publishedAt)}
+            </time>
           </div>
           {post.author && <span>작성자: {post.author}</span>}
         </div>
