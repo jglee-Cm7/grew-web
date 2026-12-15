@@ -25,7 +25,7 @@ export function PostList({ posts, categorySlug, total, query }: PostListProps) {
             </p>
             <Link
               href={`/board/${categorySlug}`}
-              className="mt-4 inline-flex min-h-11 items-center px-3 text-sm text-green-600 hover:underline"
+              className="mt-4 inline-flex min-h-11 items-center px-3 text-sm text-brand-strong hover:underline"
             >
               전체 글 보기
             </Link>
@@ -42,7 +42,7 @@ export function PostList({ posts, categorySlug, total, query }: PostListProps) {
       <div className="flex items-center justify-between border-b border-gray-300 pb-4">
         <p className="text-sm text-gray-600">
           {query && <>‘{query}’ 검색 결과 </>}총{" "}
-          <span className="font-semibold text-green-600">{total}</span>건
+          <span className="font-semibold text-brand-strong">{total}</span>건
         </p>
       </div>
 

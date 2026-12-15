@@ -22,7 +22,7 @@ export function InfoBox({
     <div className="flex items-start rounded-lg border border-gray-200 bg-white p-6">
       {/* Left side - green heading */}
       <div className="w-32 shrink-0">
-        <h3 className="font-medium text-[#27AF58]">{heading}</h3>
+        <h3 className="font-medium text-brand-strong">{heading}</h3>
       </div>
 
       {/* Right side - content */}

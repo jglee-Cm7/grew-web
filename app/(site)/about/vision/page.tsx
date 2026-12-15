@@ -48,7 +48,8 @@ export default function AboutVisionPage() {
             </p>
             <p>
               그리스도께로 인도하는 최고의 방법이{" "}
-              <span className="text-green-500">교회개척</span>이라고 확신합니다.
+              <span className="text-brand-strong">교회개척</span>이라고
+              확신합니다.
             </p>
           </div>
         </section>

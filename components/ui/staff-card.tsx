@@ -22,7 +22,7 @@ export function StaffCard({ member }: { member: StaffMember }) {
       </div>
       <div className="flex grow flex-col p-4">
         <div className="mb-2">
-          <span className="inline-block rounded bg-green-500 px-2 py-1 text-xs font-semibold text-white">
+          <span className="inline-block rounded bg-brand-strong px-2 py-1 text-xs font-semibold text-white">
             {member.badgeText}
           </span>
         </div>

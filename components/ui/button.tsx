@@ -17,7 +17,7 @@ const baseStyles =
 const variantStyles = {
   secondary: "bg-white text-gray-800 border border-gray-300 hover:bg-gray-100",
   green:
-    "bg-white text-[#058631] flex items-center justify-center hover:bg-white/90",
+    "bg-white text-brand-strong flex items-center justify-center hover:bg-white/90 hover:text-brand-deep",
 };
 
 export function Button({
@@ -51,7 +51,7 @@ interface AnimatedButtonProps {
 }
 
 const animatedButtonStyles =
-  "group relative isolate inline-flex cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-[#27AF58] px-8 py-4 font-medium text-[#27AF58] transition-[color,scale] duration-250 ease-out-strong hover:text-white active:scale-[0.97] motion-reduce:transition-colors";
+  "group relative isolate inline-flex cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-brand-strong px-8 py-4 font-medium text-brand-strong transition-[color,scale] duration-250 ease-out-strong hover:text-white active:scale-[0.97] motion-reduce:transition-colors";
 
 export function AnimatedButton({
   href,
@@ -62,7 +62,7 @@ export function AnimatedButton({
     <>
       {/* 왼쪽에서 차오르는 초록 채움 */}
       <span
-        className="absolute inset-0 -z-10 origin-left scale-x-0 bg-[#27AF58] transition-transform duration-250 ease-out-strong group-hover:scale-x-100 motion-reduce:transition-none"
+        className="absolute inset-0 -z-10 origin-left scale-x-0 bg-brand-strong transition-transform duration-250 ease-out-strong group-hover:scale-x-100 motion-reduce:transition-none"
         aria-hidden="true"
       />
       {children}

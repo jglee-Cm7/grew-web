@@ -89,7 +89,7 @@ export function BackToListLink({ categorySlug }: { categorySlug: string }) {
   return (
     <Link
       href={href}
-      className="hit-area mb-6 inline-flex items-center gap-1 text-sm text-gray-600 transition-colors hover:text-green-600"
+      className="hit-area mb-6 inline-flex items-center gap-1 text-sm text-gray-600 transition-colors hover:text-brand-strong"
     >
       <ArrowLeft className="h-4 w-4" />
       목록으로

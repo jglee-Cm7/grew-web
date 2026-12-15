@@ -21,7 +21,7 @@ export function AboutSection() {
             </div>
             <div className="md:w-2/3">
               <h2 className="mb-3 text-3xl">
-                <span className="font-bold text-green-500">그루</span>{" "}
+                <span className="font-bold text-brand-strong">그루</span>{" "}
                 <span className="font-medium text-[#231916]">란?</span>
               </h2>
               <p className="text-lg leading-relaxed text-[#646464]">

@@ -26,7 +26,7 @@ interface PaginationProps {
 const buttonClass =
   "hit-area [--hit-w:40px] [--hit-h:44px] flex h-9 w-9 items-center justify-center rounded border border-gray-300 text-sm transition-colors hover:bg-gray-100";
 const activeClass =
-  "bg-green-600 border-green-600 text-white hover:bg-green-700";
+  "bg-brand-strong border-brand-strong text-white hover:bg-brand-deep";
 const disabledClass = "pointer-events-none opacity-50";
 
 /** 클릭 후 응답이 150ms보다 늦으면 아이콘/숫자 자리에 스피너를 보여 준다 (Link 자식에서만 동작) */

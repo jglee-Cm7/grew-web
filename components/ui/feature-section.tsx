@@ -23,7 +23,6 @@ interface FeatureSectionProps {
 }
 
 const TEXT_COLOR = "#231916";
-const LABEL_COLOR = "#27AF58";
 
 /** 이미지와 글을 좌우로 나란히 보여 주는 섹션 */
 export function FeatureSection({
@@ -65,13 +64,7 @@ export function FeatureSection({
           <div className="flex w-full flex-col md:w-1/2">
             <FadeIn>
               {labelText && (
-                <div
-                  className="mb-4 inline-block self-start rounded-full px-4 py-2 text-sm font-medium"
-                  style={{
-                    color: LABEL_COLOR,
-                    border: `1px solid ${LABEL_COLOR}`,
-                  }}
-                >
+                <div className="mb-4 inline-block self-start rounded-full border border-brand-strong px-4 py-2 text-sm font-medium text-brand-strong">
                   {labelText}
                 </div>
               )}

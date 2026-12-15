@@ -170,7 +170,7 @@ export default async function PostPage({ params }: PostPageProps) {
         {/* 게시글 헤더 */}
         <header className="mb-8 border-b border-gray-200 pb-6">
           {post.featured && (
-            <span className="mb-2 inline-block rounded-full bg-green-600 px-3 py-1 text-xs font-medium text-white">
+            <span className="mb-2 inline-block rounded-full bg-brand-strong px-3 py-1 text-xs font-medium text-white">
               중요
             </span>
           )}
@@ -196,7 +196,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
         {/* 본문 */}
         {post.content && (
-          <div className="prose prose-lg max-w-none prose-headings:text-gray-900 prose-p:text-gray-700 prose-a:text-green-600 prose-a:no-underline hover:prose-a:underline prose-img:rounded-lg">
+          <div className="prose prose-lg max-w-none prose-headings:text-gray-900 prose-p:text-gray-700 prose-a:text-brand-strong prose-a:no-underline hover:prose-a:underline prose-img:rounded-lg">
             <PortableText
               value={post.content}
               components={portableTextComponents}
@@ -212,7 +212,7 @@ export default async function PostPage({ params }: PostPageProps) {
               href={post.attachment.asset.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="hit-area inline-flex items-center gap-2 text-sm text-green-600 [--hit-h:40px] hover:underline"
+              className="hit-area inline-flex items-center gap-2 text-sm text-brand-strong [--hit-h:40px] hover:underline"
             >
               <Download className="h-4 w-4" />
               {post.attachment.description || "파일 다운로드"}
@@ -228,10 +228,10 @@ export default async function PostPage({ params }: PostPageProps) {
               href={boardPostHref(categorySlug, prev.slug.current)}
               className="group flex items-center gap-2 rounded-lg border border-gray-200 p-4 transition-colors hover:border-green-300 hover:bg-green-50"
             >
-              <ChevronLeft className="h-5 w-5 shrink-0 text-gray-400 group-hover:text-green-600" />
+              <ChevronLeft className="h-5 w-5 shrink-0 text-gray-400 group-hover:text-brand-deep" />
               <div className="min-w-0">
                 <span className="text-xs text-gray-500">이전 글</span>
-                <p className="truncate text-sm font-medium text-gray-900 group-hover:text-green-600">
+                <p className="truncate text-sm font-medium text-gray-900 group-hover:text-brand-deep">
                   {prev.title}
                 </p>
               </div>
@@ -247,11 +247,11 @@ export default async function PostPage({ params }: PostPageProps) {
             >
               <div className="min-w-0">
                 <span className="text-xs text-gray-500">다음 글</span>
-                <p className="truncate text-sm font-medium text-gray-900 group-hover:text-green-600">
+                <p className="truncate text-sm font-medium text-gray-900 group-hover:text-brand-deep">
                   {next.title}
                 </p>
               </div>
-              <ChevronRight className="h-5 w-5 shrink-0 text-gray-400 group-hover:text-green-600" />
+              <ChevronRight className="h-5 w-5 shrink-0 text-gray-400 group-hover:text-brand-deep" />
             </Link>
           ) : (
             <div />

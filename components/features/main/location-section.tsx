@@ -6,7 +6,7 @@ export function LocationSection() {
   return (
     <section
       id="locations"
-      className="relative overflow-hidden bg-[#27AF58] py-16 text-white md:py-24"
+      className="relative overflow-hidden bg-brand-strong py-16 text-white md:py-24"
     >
       <div className="container mx-auto max-w-screen-xl px-4 md:px-8">
         {/* On mobile: Map first, then text */}
@@ -32,7 +32,7 @@ export function LocationSection() {
                 <br />
                 그루와 함께하는 교회와 공동체
               </h2>
-              <p className="mb-10 leading-relaxed text-white/90">
+              <p className="mb-10 leading-relaxed text-white">
                 &quot;그에게서 온 몸이 각 마디를 통하여 도움을 받음으로
                 <br className="hidden md:block" />
                 연결되고 결합되어 각 지체의 분량대로 역사하여 그 몸을

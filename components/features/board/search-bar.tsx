@@ -57,11 +57,11 @@ export function SearchBar({
           enterKeyHint="search"
           autoComplete="off"
           maxLength={SEARCH_MAX_LENGTH}
-          className="h-10 w-full rounded-md border border-gray-300 pr-10 pl-3 text-base focus:border-green-500 focus:ring-1 focus:ring-green-500 focus:outline-none sm:w-64 sm:text-sm"
+          className="h-10 w-full rounded-md border border-gray-500 pr-10 pl-3 text-base placeholder:text-gray-500 focus:border-brand-strong focus:ring-1 focus:ring-brand-strong focus:outline-none sm:w-64 sm:text-sm"
         />
         <button
           type="submit"
-          className="absolute top-0 right-0 flex h-10 w-10 items-center justify-center text-gray-400 transition-colors hover:text-green-600"
+          className="absolute top-0 right-0 flex h-10 w-10 items-center justify-center text-gray-500 transition-colors hover:text-brand-strong"
           aria-label={isPending ? "검색 중" : "검색"}
         >
           {isPending ? (

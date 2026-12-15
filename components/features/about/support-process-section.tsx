@@ -33,13 +33,13 @@ export function SupportProcessSection() {
 
                     {/* White circle content */}
                     <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center md:p-6 lg:p-8">
-                      <p className="mb-2 text-xs font-medium text-green-600 sm:text-sm md:mb-3 lg:mb-4 lg:text-base">
+                      <p className="mb-2 text-xs font-medium text-brand-strong sm:text-sm md:mb-3 lg:mb-4 lg:text-base">
                         자금의 부족
                       </p>
-                      <p className="mb-2 text-xs text-green-600 sm:text-sm md:mb-3 lg:mb-4 lg:text-base">
+                      <p className="mb-2 text-xs text-brand-strong sm:text-sm md:mb-3 lg:mb-4 lg:text-base">
                         멘토링 받을 사람이 없음
                       </p>
-                      <p className="text-xs text-green-600 sm:text-sm lg:text-base">
+                      <p className="text-xs text-brand-strong sm:text-sm lg:text-base">
                         목회 전문 지식의 부족
                       </p>
                     </div>

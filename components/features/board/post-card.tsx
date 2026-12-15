@@ -14,15 +14,15 @@ export function PostCard({ post, categorySlug }: PostCardProps) {
     <article className="border-b border-gray-200 transition-colors hover:bg-gray-50">
       <Link
         href={boardPostHref(categorySlug, post.slug.current)}
-        className="group block py-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-green-600"
+        className="group block py-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-strong"
       >
         <div className="flex items-start gap-2">
           {post.featured && (
-            <span className="inline-flex shrink-0 items-center rounded-full bg-green-600 px-2 py-0.5 text-xs font-medium text-white">
+            <span className="inline-flex shrink-0 items-center rounded-full bg-brand-strong px-2 py-0.5 text-xs font-medium text-white">
               중요
             </span>
           )}
-          <h3 className="line-clamp-1 text-lg font-semibold text-gray-900 transition-colors group-hover:text-green-600">
+          <h3 className="line-clamp-1 text-lg font-semibold text-gray-900 transition-colors group-hover:text-brand-strong">
             {post.title}
           </h3>
         </div>
