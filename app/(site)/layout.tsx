@@ -42,12 +42,12 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
-  // 구글 서치 콘솔, 네이버 서치어드바이저 소유 확인. 값이 없으면 태그를 만들지 않는다.
+  // 네이버 서치어드바이저 소유 확인 (HTML 태그 방식). 페이지에 공개되는 값이라 코드에 둔다.
+  // 구글 서치 콘솔은 도메인 속성(DNS TXT 레코드)으로 확인해 여기에 넣을 것이 없다.
   verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
-    other: process.env.NAVER_SITE_VERIFICATION
-      ? { "naver-site-verification": process.env.NAVER_SITE_VERIFICATION }
-      : undefined,
+    other: {
+      "naver-site-verification": "c22f272af5a9e5d12405af4e9f9740ad81bd647f",
+    },
   },
 };
 
