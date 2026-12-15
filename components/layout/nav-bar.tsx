@@ -401,9 +401,9 @@ export function Navbar() {
         </div>
 
         {/* Menu content */}
-        <div className="px-8 py-12">
-          {/* Menu grid */}
-          <div className="grid grid-cols-2 gap-x-8 gap-y-12">
+        <div className="@container px-8 py-12">
+          {/* Menu grid: 큰 글자에서 두 칸에 "개척자들을" 같은 어절이 들어가지 않으면 한 칸으로 */}
+          <div className="grid grid-cols-1 gap-x-8 gap-y-12 @min-[15rem]:grid-cols-2">
             {navItems.map((item) => {
               if (item.children) {
                 return (
@@ -459,12 +459,12 @@ export function Navbar() {
           {/* Horizontal divider */}
           <div className="my-8 border-t border-gray-200"></div>
 
-          {/* Donation button */}
+          {/* Donation button: 폭은 예전 px-16과 같은 184px, 큰 글자에서는 메뉴 폭을 넘지 않게 줄인다 */}
           <div className="flex justify-center">
             <Link
               href="/give"
               aria-current={pathname === "/give" ? "page" : undefined}
-              className="rounded-full bg-brand-strong px-16 py-3 text-center font-medium text-white hover:bg-brand-deep"
+              className="w-46 max-w-full rounded-full bg-brand-strong px-4 py-3 text-center font-medium text-white hover:bg-brand-deep"
               onClick={() => closeMenu(pathname === "/give")}
             >
               후원하기

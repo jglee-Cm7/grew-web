@@ -33,7 +33,7 @@ export function Footer() {
                   <span>&nbsp;{organization.representative}</span>
                 </div>
                 <span className="hidden sm:block">|</span>
-                <div className="flex items-center">
+                <div className="flex flex-wrap items-center">
                   <span className="font-bold">사업자등록번호</span>
                   <span>&nbsp;{organization.businessNumber}</span>
                 </div>

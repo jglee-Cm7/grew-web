@@ -25,7 +25,7 @@ export function AboutSection() {
                 <span className="font-medium text-[#231916]">란?</span>
               </h2>
               <p className="text-lg leading-relaxed text-[#646464]">
-                그루(Grew)는 대한민국의 도시에서 새로운 교회를 개척하고
+                그루(Grew)는 대한민국의 도시에서 새로운 교회를 개척하고{" "}
                 <br className="hidden md:block" />
                 분립하는 일을 지원하는 기관입니다.
               </p>

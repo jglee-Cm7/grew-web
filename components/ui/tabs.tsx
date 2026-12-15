@@ -60,7 +60,12 @@ export function Tabs({ tabs, defaultTab, label }: TabsProps) {
 
   return (
     <div className="w-full">
-      <div role="tablist" aria-label={label} className="mb-8 flex w-full gap-2">
+      {/* 탭 이름이 한 줄에 다 들어가지 않을 때(큰 글자)만 아래 줄로 내려 이름이 단어 중간에서 끊기지 않게 한다 */}
+      <div
+        role="tablist"
+        aria-label={label}
+        className="mb-8 flex w-full flex-wrap gap-2"
+      >
         {tabs.map((tab, index) => {
           const selected = activeTab === tab.id;
           return (
@@ -77,7 +82,7 @@ export function Tabs({ tabs, defaultTab, label }: TabsProps) {
               tabIndex={selected ? 0 : -1}
               onClick={() => select(tab.id)}
               onKeyDown={(event) => onKeyDown(event, index)}
-              className={`flex-1 cursor-pointer rounded-lg py-4 text-center text-base font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 ${selected ? "bg-brand-strong text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"}`}
+              className={`min-w-fit flex-1 cursor-pointer rounded-lg px-3 py-4 text-center text-base font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 ${selected ? "bg-brand-strong text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"}`}
             >
               {tab.label}
             </button>

@@ -61,10 +61,10 @@ function EventMarker({
   );
 }
 
-/** 지도를 불러오지 못했을 때: 같은 크기의 상자에 안내와 카카오맵 링크 */
+/** 지도를 불러오지 못했을 때: 같은 크기의 상자에 안내와 카카오맵 링크 (큰 글자에서는 내용만큼 늘어난다) */
 function MapFallback({ markers }: { markers: Marker[] }) {
   return (
-    <div className="flex h-[350px] w-full flex-col items-center justify-center gap-3 bg-gray-50 px-4 text-center">
+    <div className="flex min-h-[350px] w-full flex-col items-center justify-center gap-3 bg-gray-50 px-4 py-6 text-center">
       <p className="text-gray-700">지도를 불러오지 못했습니다.</p>
       <ul className="flex flex-col items-center">
         {markers.map((marker) => (

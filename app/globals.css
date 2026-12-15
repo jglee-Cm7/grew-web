@@ -36,6 +36,16 @@
   }
 }
 
+/* 한글을 어절(띄어쓰기) 단위로 줄바꿈한다. 기본값은 글자 단위라 "모십니/다."처럼 단어 중간에서 끊긴다.
+   한 어절이 칸보다 길 때(좁은 화면, 큰 글자, 긴 URL)만 그 어절 안에서 끊어 가로로 넘치지 않게 한다.
+   anywhere는 break-word와 달리 최소 폭 계산에도 반영되어 flex, grid 안의 상자도 줄어들 수 있다. */
+@layer base {
+  body {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* 고정 헤더(64px) 아래로 포커스, 앵커, scrollIntoView 대상이 숨지 않게 */
 html {
   scroll-padding-top: 5rem;

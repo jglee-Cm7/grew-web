@@ -33,11 +33,11 @@ export function LocationSection() {
                 그루와 함께하는 교회와 공동체
               </h2>
               <p className="mb-10 leading-relaxed text-white">
-                &quot;그에게서 온 몸이 각 마디를 통하여 도움을 받음으로
+                &quot;그에게서 온 몸이 각 마디를 통하여 도움을 받음으로{" "}
                 <br className="hidden md:block" />
-                연결되고 결합되어 각 지체의 분량대로 역사하여 그 몸을
+                연결되고 결합되어 각 지체의 분량대로 역사하여 그 몸을{" "}
                 <br className="hidden md:block" />
-                자라게 하며 사랑 안에서 스스로 세우니라&quot; (엡 4:16)
+                자라게 하며 사랑 안에서 스스로 세우니라&quot; (엡&nbsp;4:16)
               </p>
             </FadeIn>
             <FadeIn delay="short">

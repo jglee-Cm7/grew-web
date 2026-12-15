@@ -21,7 +21,7 @@ export default function ChurchPlantingPage() {
             <h2 className="text-xl font-bold sm:text-2xl lg:text-3xl">
               그루(Grew)는 어떻게 교회개척을 돕는가?
             </h2>
-            <p className="mx-auto max-w-3xl text-base text-[#646464] sm:text-sm md:text-lg">
+            <p className="mx-auto max-w-3xl text-base text-[#646464] md:text-lg">
               그루는 프런트오피스와 백오피스로 나누어 교회의 필요를 돕고자
               합니다.
             </p>
