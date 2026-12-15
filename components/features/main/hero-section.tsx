@@ -204,7 +204,10 @@ export function HeroSection() {
               alt="그루 Grew, Church Planting for Cities"
               width={350}
               height={120}
+              sizes="(min-width: 640px) 350px, 240px"
               preload
+              // 모바일에서는 화면 폭을 꽉 채우지 않게 240px, 640px 이상은 기존 350px
+              className="h-auto w-60 sm:w-[350px]"
             />
           </h1>
         </div>

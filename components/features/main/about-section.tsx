@@ -7,24 +7,24 @@ export function AboutSection() {
       <div className="container mx-auto px-4">
         {/* Top section with logo and description */}
         <FadeIn>
-          <div className="mb-16 flex flex-row flex-wrap items-center gap-8 md:flex-nowrap">
+          <div className="mb-16 flex flex-row flex-wrap items-center gap-5 sm:gap-8 md:flex-nowrap">
             <div className="flex justify-end md:w-1/3">
-              <div className="relative h-34 w-34 md:h-44 md:w-44">
+              <div className="relative size-24 sm:size-34 md:size-44">
                 <Image
                   src={"/logo/logo-image-black.svg"}
                   alt="그루 로고"
                   fill
-                  sizes="(min-width: 768px) 176px, 136px"
+                  sizes="(min-width: 768px) 176px, (min-width: 640px) 136px, 96px"
                   className="object-contain"
                 />
               </div>
             </div>
             <div className="min-w-0 grow basis-28 md:w-2/3 md:grow-0 md:basis-auto">
-              <h2 className="mb-3 text-3xl">
+              <h2 className="mb-2 text-2xl sm:mb-3 sm:text-3xl">
                 <span className="font-bold text-brand-strong">그루</span>{" "}
                 <span className="font-medium text-[#231916]">란?</span>
               </h2>
-              <p className="text-lg leading-relaxed text-[#646464]">
+              <p className="text-base leading-relaxed text-[#646464] sm:text-lg">
                 그루(Grew)는 대한민국의 도시에서 새로운 교회를 개척하고{" "}
                 <br className="hidden md:block" />
                 분립하는 일을 지원하는 기관입니다.
