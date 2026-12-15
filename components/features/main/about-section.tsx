@@ -7,7 +7,7 @@ export function AboutSection() {
       <div className="container mx-auto px-4">
         {/* Top section with logo and description */}
         <FadeIn>
-          <div className="mb-16 flex flex-row items-center gap-8">
+          <div className="mb-16 flex flex-row flex-wrap items-center gap-8 md:flex-nowrap">
             <div className="flex justify-end md:w-1/3">
               <div className="relative h-34 w-34 md:h-44 md:w-44">
                 <Image
@@ -19,7 +19,7 @@ export function AboutSection() {
                 />
               </div>
             </div>
-            <div className="md:w-2/3">
+            <div className="min-w-0 grow basis-28 md:w-2/3 md:grow-0 md:basis-auto">
               <h2 className="mb-3 text-3xl">
                 <span className="font-bold text-brand-strong">그루</span>{" "}
                 <span className="font-medium text-[#231916]">란?</span>

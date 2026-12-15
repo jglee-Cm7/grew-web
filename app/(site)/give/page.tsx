@@ -167,7 +167,7 @@ export default function GivePage() {
               height={97}
               className="size-[70px] sm:size-[97px]"
             />
-            <div className="flex items-center gap-4 rounded-2xl bg-[#F3F4F6] px-6 py-4 text-center text-sm font-bold break-keep sm:px-8 sm:py-5 sm:text-lg">
+            <div className="flex flex-wrap items-center justify-center gap-4 rounded-2xl bg-[#F3F4F6] px-6 py-4 text-center text-sm font-bold break-keep sm:px-8 sm:py-5 sm:text-lg">
               <span>{siteConfig.bankAccount.bank}</span>
               <span className="select-all">
                 {siteConfig.bankAccount.number}

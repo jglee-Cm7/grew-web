@@ -8,7 +8,7 @@ export function SupportProcessSection() {
       <div className="w-full">
         {/* Green background container with no internal padding */}
         <FadeIn>
-          <div className="relative w-full bg-[url(/about-page/green-bg-mobile.svg)] bg-[length:100%_auto] bg-top bg-no-repeat md:bg-[url(/about-page/green-bg-desktop.svg)]">
+          <div className="relative w-full bg-brand-deep bg-[url(/about-page/green-bg-mobile.svg)] bg-[length:100%_auto] bg-top bg-no-repeat md:bg-[url(/about-page/green-bg-desktop.svg)]">
             {/* Content container with padding - this doesn't have a background */}
             <div className="flex w-full flex-col items-center px-4 pt-8 pb-0 md:pt-8 md:pb-0 lg:pt-16 lg:pb-0">
               {/* Content layout with fully responsive classes */}
@@ -22,7 +22,7 @@ export function SupportProcessSection() {
 
                   {/* White Circle with responsive sizing */}
                   <div className="relative">
-                    <div className="h-[200px] w-[200px] md:h-[220px] md:w-[220px] lg:h-[260px] lg:w-[260px]">
+                    <div className="aspect-square w-[12.5rem] max-w-full md:w-[13.75rem] lg:w-[16.25rem]">
                       <Image
                         src={"/about-page/white-circle.svg"}
                         alt=""
@@ -57,7 +57,7 @@ export function SupportProcessSection() {
 
                   {/* Yellow Circle with responsive sizing */}
                   <div className="relative">
-                    <div className="h-[200px] w-[200px] md:h-[220px] md:w-[220px] lg:h-[260px] lg:w-[260px]">
+                    <div className="aspect-square w-[12.5rem] max-w-full md:w-[13.75rem] lg:w-[16.25rem]">
                       <Image
                         src={"/about-page/yellow-circle.svg"}
                         alt=""

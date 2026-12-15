@@ -19,14 +19,14 @@ export function InfoBox({
   children,
 }: InfoBoxProps) {
   return (
-    <div className="flex items-start rounded-lg border border-gray-200 bg-white p-6">
+    <div className="flex flex-wrap items-start gap-y-2 rounded-lg border border-gray-200 bg-white p-6">
       {/* Left side - green heading */}
-      <div className="w-32 shrink-0">
+      <div className="w-32 max-w-full shrink-0">
         <h3 className="font-medium text-brand-strong">{heading}</h3>
       </div>
 
       {/* Right side - content */}
-      <div className="flex-1">
+      <div className="min-w-0 grow basis-24">
         {/* Main text if provided */}
         {mainText && <p className="text-gray-800">{mainText}</p>}
 
