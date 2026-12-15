@@ -55,6 +55,8 @@ export interface Post {
   excerpt?: string;
   content?: PostContent;
   publishedAt: string;
+  /** Sanity 문서의 마지막 수정 시각 (구조화 데이터 dateModified) */
+  updatedAt?: string;
   author?: string;
   attachment?: {
     asset?: { url: string };

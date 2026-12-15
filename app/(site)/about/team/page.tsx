@@ -5,6 +5,8 @@ import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/motion";
 
 export const metadata: Metadata = {
   title: "섬기는 사람들",
+  description:
+    "그루를 섬기는 사람들을 소개합니다. 대표 이정규 목사(시광교회)와 자문위원 고상섭 목사(고신교회 담임, CTCKorea 이사), 임형규 목사(라이트하우스 서울숲 담임)가 함께합니다.",
 };
 
 export default function AboutTeamPage() {

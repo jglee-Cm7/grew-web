@@ -7,7 +7,7 @@ import { FadeIn } from "@/components/ui/motion";
 export const metadata: Metadata = {
   title: "우리의 비전",
   description:
-    "그루(Grew)는 대한민국의 도시에서 새로운 교회를 개척하고 분립하는 일을 지원하는 기관입니다.",
+    "그루는 도시의 방황하는 사람들에게 복음을 전하는 최고의 방법이 교회 개척이라고 믿습니다. 개척자들이 겪는 자금, 멘토링, 목회 전문 지식의 부족을 함께 채우고, 교회개척에 대한 성경의 답을 나눕니다.",
 };
 
 export default function AboutVisionPage() {

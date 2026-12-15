@@ -139,6 +139,7 @@ export const getPostBySlug = cache(
         excerpt,
         content,
         publishedAt,
+        "updatedAt": _updatedAt,
         author,
         attachment {
           asset->{ url },

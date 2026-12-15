@@ -6,7 +6,7 @@ import { FadeIn } from "@/components/ui/motion";
 export const metadata: Metadata = {
   title: "개척자들을 위해",
   description:
-    "그루(Grew)는 개척자들이 필요로 하는 자원을 지원하고, 성장을 추구하도록 돕습니다.",
+    "그루는 개척교회가 처음부터 중형교회 수준의 자원을 누리도록 지원합니다. 개척자는 홀로 내던져지지 않고 평가와 돌봄과 교제 안에서 사역의 본질에 집중하며, 받은 자원을 다음 개척으로 흘려보냅니다.",
 };
 
 export default function ForPlantersPage() {

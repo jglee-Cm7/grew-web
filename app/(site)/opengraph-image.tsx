@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 // 공유 미리보기 기본 이미지: 흰 배경 가운데에 기존 로고(public/logo)만 놓는다.
-export const alt = "그루Grew";
+export const alt = "그루 Grew";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

@@ -6,7 +6,7 @@ import { FadeIn } from "@/components/ui/motion";
 export const metadata: Metadata = {
   title: "교회 개척 지원",
   description:
-    "그루는 프런트오피스와 백오피스로 나누어 교회의 필요를 돕고자 합니다.",
+    "그루가 교회 개척을 돕는 네 단계를 소개합니다. 개척자 선발, 3년간 공간과 사례비 지원, 자문단의 관리와 피드백, 개척 프로세스 개선으로 교회의 필요를 돕습니다.",
 };
 
 export default function ChurchPlantingPage() {

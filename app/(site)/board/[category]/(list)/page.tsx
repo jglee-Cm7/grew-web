@@ -47,20 +47,37 @@ function parseQuery(value: SearchParamValue): string | undefined {
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: BoardPageProps): Promise<Metadata> {
   const { category: categorySlug } = await params;
   const category = isBoardCategory(categorySlug)
     ? await getCategoryBySlug(categorySlug)
     : null;
 
-  if (!category) {
+  if (!category || !isBoardCategory(categorySlug)) {
     // 404 화면의 제목과 noindex가 그대로 쓰이도록 여기서도 notFound로 끝낸다.
     notFound();
   }
 
+  const { page: pageParam, q: queryParam } = await searchParams;
+  const page = parsePage(pageParam);
+  const description = BOARD_CATEGORIES[categorySlug].seoDescription;
+
+  // 검색 결과는 색인하지 않고 링크만 따라가게 한다. canonical은 목록 첫 페이지.
+  if (parseQuery(queryParam)) {
+    return {
+      title: `${category.title} 검색`,
+      description,
+      robots: { index: false, follow: true },
+      alternates: { canonical: boardListHref(categorySlug) },
+    };
+  }
+
+  // 2페이지부터는 자기 주소(?page=N)를 canonical로 둔다. 첫 페이지로 합치면 뒤 페이지 글이 덜 발견된다.
   return {
-    title: category.title,
-    description: category.description || `${category.title} 게시판`,
+    title: page > 1 ? `${category.title} ${page}페이지` : category.title,
+    description,
+    alternates: { canonical: boardListHref(categorySlug, { page }) },
   };
 }
 

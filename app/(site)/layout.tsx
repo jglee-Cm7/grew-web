@@ -1,18 +1,30 @@
 import type { Metadata } from "next";
 import { SiteShell } from "@/components/layout/site-shell";
+import { siteConfig } from "@/lib/site";
 
 import "../globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://grew.or.kr"),
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: "그루Grew - Church Planting for Cities",
-    template: "%s | 그루Grew",
+    default: `${siteConfig.name} - 교회 개척 지원 기관`,
+    template: `%s | ${siteConfig.name}`,
   },
-  description: "대한민국 도시에 그루와 함께하는 교회와 공동체",
-  keywords: "교회, 그루, 도시, 교회개척, 공동체, 신앙",
-  authors: [{ name: "그루Grew" }],
-  robots: "index, follow",
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  keywords: [
+    "그루",
+    "Grew",
+    "교회 개척",
+    "교회개척",
+    "개척교회",
+    "교회 분립",
+    "도시 선교",
+    "개척자 지원",
+    "개척교회 후원",
+    "Church Planting",
+  ],
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
   icons: {
     icon: "/favicon.svg",
   },
@@ -23,12 +35,19 @@ export const metadata: Metadata = {
   // title, description, images는 각 페이지 metadata와 opengraph-image에서 이어받는다.
   openGraph: {
     url: "./",
-    siteName: "그루Grew",
+    siteName: siteConfig.name,
     locale: "ko_KR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
+  },
+  // 네이버 서치어드바이저 소유 확인 (HTML 태그 방식). 페이지에 공개되는 값이라 코드에 둔다.
+  // 구글 서치 콘솔은 도메인 속성(DNS TXT 레코드)으로 확인해 여기에 넣을 것이 없다.
+  verification: {
+    other: {
+      "naver-site-verification": "c22f272af5a9e5d12405af4e9f9740ad81bd647f",
+    },
   },
 };
 

@@ -10,7 +10,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "후원안내",
   description:
-    "도시를 밝힐 개척자들을 위한 후원자를 모십니다. 재정적 지원과 함께 개척자들과 교회를 섬기실 봉사자분들도 환영합니다.",
+    "도시를 밝힐 개척자들을 위한 후원자를 모십니다. 일시 후원과 정기 후원, 개척교회 1:1 결연, 재산기부, 물품후원으로 함께할 수 있고, 개척자와 교회를 섬길 봉사자도 환영합니다.",
 };
 
 export default function GivePage() {
