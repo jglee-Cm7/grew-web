@@ -19,7 +19,7 @@ const NavThemeContext = createContext<NavThemeContextValue>({
 /**
  * 상단 내비의 표시 방식을 화면이 정하기 위한 컨텍스트.
  * - forced: 어두운 헤더 이미지가 없는 화면에서 내비를 불투명으로 강제
- * - minimal: 영상 재생 중처럼 로고와 메뉴를 숨기고 후원 버튼만 남김
+ * - minimal: 히어로 영상이 떠 있는 동안처럼 로고와 메뉴를 숨기고 후원 버튼만 남김
  */
 export function NavThemeProvider({ children }: { children: React.ReactNode }) {
   const [forced, setForced] = useState(false);

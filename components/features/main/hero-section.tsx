@@ -12,13 +12,13 @@ type Status = "idle" | "loading" | "playing";
 
 export function HeroSection() {
   const [status, setStatus] = useState<Status>("idle");
-  // 영상이 실제로 흘러가는 중인지. 일시정지(컨트롤, ESC, 스크롤 자동 정지)와 종료에서 false.
-  const [running, setRunning] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const playButtonRef = useRef<HTMLButtonElement>(null);
   // 재생이 끝나 표지로 돌아올 때 재생 버튼으로 포커스를 돌려준다.
   const restoreFocus = useRef(false);
+  // 재생 버튼으로 시작했을 때 영상으로 포커스를 옮긴다 (일시정지 뒤 다시 재생할 때는 옮기지 않는다).
+  const focusVideo = useRef(false);
 
   const preloadVideo = () => {
     const video = videoRef.current;
@@ -29,11 +29,13 @@ export function HeroSection() {
     const video = videoRef.current;
     if (!video) return;
     setStatus("loading");
+    focusVideo.current = true;
     video.preload = "auto";
     video.muted = false;
     video.currentTime = 0;
     video.play().catch(() => {
       video.muted = true;
+      focusVideo.current = false;
       setStatus("idle");
     });
   };
@@ -63,6 +65,15 @@ export function HeroSection() {
     }
   }, [status]);
 
+  // 재생이 시작되면 재생 버튼이 inert가 되어 포커스를 잃으므로, 컨트롤이 붙은 영상으로 옮긴다.
+  // 그래야 Tab이 영상 컨트롤로 이어지고 히어로 아래로 건너뛰지 않는다.
+  useEffect(() => {
+    if (status === "playing" && focusVideo.current) {
+      focusVideo.current = false;
+      videoRef.current?.focus({ preventScroll: true });
+    }
+  }, [status]);
+
   // 화면 밖으로 스크롤하면 일시정지한다.
   useEffect(() => {
     const section = sectionRef.current;
@@ -82,8 +93,10 @@ export function HeroSection() {
 
   const isPlaying = status === "playing";
 
-  // 재생 중에는 내비의 로고와 메뉴를 숨겨 영상을 가리지 않게 한다 (인라인 재생은 1024px 이상만 있다).
-  useMinimalNav(isPlaying && running);
+  // 영상이 화면을 덮고 있는 동안(재생 중이든 일시정지든) 내비의 로고와 메뉴를 숨긴다.
+  // 영상 프레임 위의 흰 글자는 밝은 장면에서 보이지 않기 때문이다. ESC나 종료로 표지로 돌아오면 풀린다.
+  // (인라인 재생은 1024px 이상만 있다)
+  useMinimalNav(isPlaying);
 
   return (
     <section
@@ -105,14 +118,9 @@ export function HeroSection() {
           ref={videoRef}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ease-out-strong ${isPlaying ? "opacity-100" : "opacity-0"}`}
           preload="none"
-          onPlaying={() => {
-            setStatus("playing");
-            setRunning(true);
-          }}
-          onPause={() => setRunning(false)}
+          onPlaying={() => setStatus("playing")}
           onEnded={() => {
             restoreFocus.current = true;
-            setRunning(false);
             setStatus("idle");
           }}
           playsInline

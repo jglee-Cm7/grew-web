@@ -28,7 +28,7 @@ export function Navbar() {
   );
   const forcedSolid = useNavSolid();
   const solid = scrolled || forcedSolid;
-  // 히어로 영상 재생 중: 로고와 메뉴를 숨기고 후원 버튼만 남긴다.
+  // 히어로 영상이 떠 있는 동안(일시정지 포함): 로고와 메뉴를 숨기고 후원 버튼만 남긴다.
   // 스크롤해 내비가 불투명해지면 다시 모두 보인다.
   const minimal = useNavMinimal() && !solid;
 
