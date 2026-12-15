@@ -3,8 +3,7 @@ import Link from "next/link";
 
 /** 링크 없는 버튼이 생기지 않도록 href와 onClick 중 하나는 반드시 받는다. */
 type ButtonAction =
-  | { href: Route; onClick?: never }
-  | { onClick: () => void; href?: never };
+  { href: Route; onClick?: never } | { onClick: () => void; href?: never };
 
 type ButtonProps = ButtonAction & {
   children: React.ReactNode;
