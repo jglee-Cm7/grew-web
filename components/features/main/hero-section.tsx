@@ -1,107 +1,186 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useRef, useEffect } from "react";
-import { FadeIn } from "@/lib/motion";
+import { Loader2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
+const VIDEO_SRC = "/mainpage/brand-film.webm";
+const YOUTUBE_URL = "https://www.youtube.com/watch?v=HYDR6OVdzZw";
+
+type Status = "idle" | "loading" | "playing";
 
 export function HeroSection() {
-  // Define the video path constant here - no import needed
-  const videoPath = "/mainpage/brand-film.webm";
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
+  const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const playButtonRef = useRef<HTMLButtonElement>(null);
+  // 재생이 끝나 표지로 돌아올 때 재생 버튼으로 포커스를 돌려준다.
+  const restoreFocus = useRef(false);
+
+  const preloadVideo = () => {
+    const video = videoRef.current;
+    if (video && video.preload !== "auto") video.preload = "auto";
+  };
 
   const handlePlayClick = () => {
-    setIsPlaying(true);
-    if (videoRef.current) {
-      videoRef.current.muted = false;
-      videoRef.current.currentTime = 0; // Start from beginning
-      videoRef.current.play();
-    }
-  };
-
-  const handleVideoEnded = () => {
-    setIsPlaying(false);
-  };
-
-  useEffect(() => {
     const video = videoRef.current;
-    if (video) {
-      video.addEventListener("ended", handleVideoEnded);
-      return () => {
-        video.removeEventListener("ended", handleVideoEnded);
-      };
+    if (!video) return;
+    setStatus("loading");
+    video.preload = "auto";
+    video.muted = false;
+    video.currentTime = 0;
+    video.play().catch(() => {
+      video.muted = true;
+      setStatus("idle");
+    });
+  };
+
+  // 재생 중 ESC로 표지 상태로 돌아간다.
+  useEffect(() => {
+    if (status === "idle") return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      const video = videoRef.current;
+      if (video) {
+        video.pause();
+        video.muted = true;
+      }
+      restoreFocus.current = true;
+      setStatus("idle");
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [status]);
+
+  // 콘텐츠 영역이 inert에서 풀린 뒤에 포커스를 옮긴다.
+  useEffect(() => {
+    if (status === "idle" && restoreFocus.current) {
+      restoreFocus.current = false;
+      playButtonRef.current?.focus({ preventScroll: true });
     }
+  }, [status]);
+
+  // 화면 밖으로 스크롤하면 일시정지한다.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const video = videoRef.current;
+        if (video && entry && !video.paused && entry.intersectionRatio < 0.25) {
+          video.pause();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
   }, []);
 
+  const isPlaying = status === "playing";
+
   return (
-    <section className="relative flex h-screen w-full flex-col items-center justify-center">
+    <section
+      ref={sectionRef}
+      className="relative flex h-screen w-full flex-col items-center justify-center"
+    >
       {/* Video Background/Container */}
       <div className="absolute inset-0 z-0">
+        {/* 표지: 재생 전에는 영상 대신 보인다 (예전 영상 요소의 0.7 불투명도 그대로) */}
+        <Image
+          src="/church-poster.webp"
+          alt=""
+          fill
+          preload
+          sizes="100vw"
+          className="object-cover opacity-70"
+        />
         <video
           ref={videoRef}
-          className="h-full w-full object-cover"
-          poster="/church-poster.webp"
-          onEnded={handleVideoEnded}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ease-out-strong ${isPlaying ? "opacity-100" : "opacity-0"}`}
+          preload="none"
+          onPlaying={() => setStatus("playing")}
+          onEnded={() => {
+            restoreFocus.current = true;
+            setStatus("idle");
+          }}
           playsInline
-          muted={!isPlaying} /* Muted when not actively playing */
+          muted={status === "idle"}
           loop={false}
-          controls={false} /* Only show controls when actively playing */
-          style={{
-            opacity: isPlaying ? 1 : 0.7,
-          }} /* Dim the thumbnail when not playing */
+          controls={isPlaying}
         >
-          {/* Use the videoPath constant */}
-          <source src={videoPath} type="video/mp4" />
-          Your browser does not support the video tag.
+          <source src={VIDEO_SRC} type="video/webm" />
         </video>
-        {/* Optional overlay to darken the thumbnail */}
+        {/* Overlay to darken the thumbnail */}
         <div
-          className={`absolute inset-0 bg-black transition-opacity duration-500 ${isPlaying ? "opacity-0" : "opacity-40"}`}
+          className={`pointer-events-none absolute inset-0 bg-black transition-opacity duration-300 ease-out-strong ${isPlaying ? "opacity-0" : "opacity-40"}`}
         ></div>
       </div>
 
       {/* Content Container */}
       <div
-        className={`z-20 flex flex-col items-center justify-center transition-opacity duration-500 ${isPlaying ? "pointer-events-none opacity-0" : "opacity-100"}`}
+        inert={isPlaying}
+        className={`z-20 flex flex-col items-center justify-center transition-opacity duration-300 ease-out-strong ${isPlaying ? "pointer-events-none opacity-0" : "opacity-100"}`}
       >
         {/* Play Button */}
-        <FadeIn>
+        <div className="animate-enter-up">
           {/* Desktop: Video Play Button */}
-          <div
-            className="mb-6 hidden h-16 w-16 transform cursor-pointer items-center justify-center rounded-full border-2 border-white bg-white transition-transform duration-300 hover:scale-110 lg:flex"
+          <button
+            ref={playButtonRef}
+            type="button"
+            aria-label="그루 소개 영상 재생"
             onClick={handlePlayClick}
+            onPointerEnter={preloadVideo}
+            className="mb-6 hidden h-16 w-16 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-white transition-transform duration-200 ease-out-strong hover:scale-105 active:scale-95 motion-reduce:transition-none lg:flex"
           >
-            <svg className="h-8 w-8 text-white" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-          </div>
+            {status === "loading" ? (
+              <Loader2
+                className="h-8 w-8 animate-spin text-gray-800 [animation-duration:700ms]"
+                aria-hidden="true"
+              />
+            ) : (
+              <svg
+                className="h-8 w-8 text-white"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            )}
+          </button>
           {/* Mobile: YouTube Link Button */}
           <a
-            href="https://www.youtube.com/watch?v=HYDR6OVdzZw"
+            href={YOUTUBE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mb-6 flex h-16 w-16 transform cursor-pointer items-center justify-center rounded-full border-2 border-white bg-white transition-transform duration-300 hover:scale-110 active:scale-95 lg:hidden"
+            aria-label="그루 소개 영상 보기 (유튜브, 새 창)"
+            className="mb-6 flex h-16 w-16 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-white transition-transform duration-200 ease-out-strong hover:scale-105 active:scale-95 motion-reduce:transition-none lg:hidden"
           >
-            <svg className="h-8 w-8 text-white" viewBox="0 0 24 24">
+            <svg
+              className="h-8 w-8 text-white"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
               <path d="M8 5v14l11-7z" />
             </svg>
           </a>
-        </FadeIn>
-        <FadeIn>
+        </div>
+        <div className="animate-enter-up [animation-delay:60ms]">
           <div className="mb-8 text-sm text-white">영상보기</div>
-        </FadeIn>
+        </div>
 
         {/* Logo */}
-        <FadeIn>
-          <div>
+        <div className="animate-enter-up [animation-delay:120ms]">
+          <h1>
             <Image
               src={"/logo/logo-white-all.svg"}
-              alt="그루 로고"
+              alt="그루 Grew, Church Planting for Cities"
               width={350}
               height={120}
+              preload
             />
-          </div>
-        </FadeIn>
+          </h1>
+        </div>
       </div>
     </section>
   );

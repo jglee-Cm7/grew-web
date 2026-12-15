@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { Button } from "@/components/ui";
-import { FadeIn } from "@/lib/motion";
+import { Button } from "@/components/ui/button";
+import { FadeIn } from "@/components/ui/motion";
 
 export function GiveSection() {
   return (
@@ -24,12 +24,8 @@ export function GiveSection() {
         <FadeIn delay="short">
           <div>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button variant="secondary" size="md">
-                물질 후원하기
-              </Button>
-              <Button variant="secondary" size="md">
-                사역참여 후원하기
-              </Button>
+              <Button href="/give#physical">물질 후원하기</Button>
+              <Button href="/give#service">사역참여 후원하기</Button>
             </div>
           </div>
         </FadeIn>
@@ -41,7 +37,7 @@ export function GiveSection() {
           src="/mainpage/hands.webp"
           alt="함께하는 손"
           fill
-          priority
+          sizes="100vw"
           style={{ objectFit: "cover", objectPosition: "center" }}
         />
       </div>

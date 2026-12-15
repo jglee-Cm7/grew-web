@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { Button } from "@/components/ui";
-import { FadeIn } from "@/lib/motion";
+import { Button } from "@/components/ui/button";
+import { FadeIn } from "@/components/ui/motion";
 
 export function LocationSection() {
   return (
@@ -17,7 +17,6 @@ export function LocationSection() {
                 src={"/mainpage/map.svg"}
                 alt="대한민국 지도"
                 fill
-                priority
                 style={{ objectFit: "contain" }}
               />
             </div>
@@ -43,15 +42,14 @@ export function LocationSection() {
             </FadeIn>
             <FadeIn delay="short">
               <div className="flex flex-col space-y-4 md:flex-row md:space-y-0 md:space-x-4">
-                <Button variant="secondary" size="md" href="/about/vision">
-                  왜 도시인가요?
-                </Button>
-                <Button href="/locations" variant="green" size="md">
+                <Button href="/about/vision">왜 도시인가요?</Button>
+                <Button href="/locations" variant="green">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     className="mr-2 h-5 w-5"
                     viewBox="0 0 20 20"
                     fill="currentColor"
+                    aria-hidden="true"
                   >
                     <path
                       fillRule="evenodd"
@@ -67,13 +65,12 @@ export function LocationSection() {
 
           {/* Map on desktop only - hidden on mobile */}
           <div className="relative z-10 hidden md:-ml-12 md:block md:w-1/2 lg:-ml-24 xl:-ml-32">
-            <FadeIn direction="left">
+            <FadeIn direction="none">
               <div className="relative -mt-38 h-[600px] w-full">
                 <Image
                   src={"/mainpage/map.svg"}
                   alt="대한민국 지도"
                   fill
-                  priority
                   style={{
                     objectFit: "contain",
                     objectPosition: "right center",

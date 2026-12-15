@@ -1,124 +1,91 @@
+import type { Route } from "next";
 import Link from "next/link";
 
-interface ButtonProps {
+/** 링크 없는 버튼이 생기지 않도록 href와 onClick 중 하나는 반드시 받는다. */
+type ButtonAction =
+  | { href: Route; onClick?: never }
+  | { onClick: () => void; href?: never };
+
+type ButtonProps = ButtonAction & {
   children: React.ReactNode;
-  href?: string;
-  onClick?: () => void;
-  className?: string;
-  variant?: "primary" | "secondary" | "outline" | "green";
-  size?: "sm" | "md" | "lg";
-  fullWidth?: boolean;
-}
+  variant?: "secondary" | "green";
+};
+
+const baseStyles =
+  "cursor-pointer rounded-full px-6 py-3 font-medium transition-[color,background-color,border-color,scale] duration-150 ease-out-strong active:scale-[0.97] motion-reduce:transition-colors";
+
+const variantStyles = {
+  secondary: "bg-white text-gray-800 border border-gray-300 hover:bg-gray-100",
+  green:
+    "bg-white text-[#058631] flex items-center justify-center hover:bg-white/90",
+};
 
 export function Button({
   children,
   href,
   onClick,
-  className = "",
-  variant = "primary",
-  size = "md",
-  fullWidth = false,
+  variant = "secondary",
 }: ButtonProps) {
-  // Base styles
-  const baseStyles =
-    "rounded-full font-medium transition-colors cursor-pointer";
+  const className = `${baseStyles} ${variantStyles[variant]}`;
 
-  // Size variations
-  const sizeStyles = {
-    sm: "px-4 py-2 text-sm",
-    md: "px-6 py-3",
-    lg: "px-8 py-4 text-lg",
-  };
-
-  // Variant styles
-  const variantStyles = {
-    primary: "bg-white text-gray-800 border border-white hover:bg-white/90",
-    secondary:
-      "bg-white text-gray-800 border border-gray-300 hover:bg-gray-100",
-    outline: "bg-transparent text-white border border-white hover:bg-white/10",
-    green:
-      "bg-white text-[#058631] flex items-center justify-center transition-colors hover:bg-white/90 ",
-  };
-
-  // Combined styles
-  const buttonStyles = `${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${fullWidth ? "w-full" : ""} ${className}`;
-
-  // Render as Link if href is provided
-  if (href) {
+  if (href !== undefined) {
     return (
-      <Link href={href} className={buttonStyles}>
+      <Link href={href} className={className}>
         {children}
       </Link>
     );
   }
 
-  // Otherwise render as button
   return (
-    <button onClick={onClick} className={buttonStyles}>
+    <button type="button" onClick={onClick} className={className}>
       {children}
     </button>
   );
 }
 
 interface AnimatedButtonProps {
-  href?: string;
-  className?: string;
-  onClick?: () => void;
+  href: Route;
+  /** 외부 주소를 새 창으로 연다. */
+  external?: boolean;
   children: React.ReactNode;
 }
 
+const animatedButtonStyles =
+  "group relative isolate inline-flex cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-[#27AF58] px-8 py-4 font-medium text-[#27AF58] transition-[color,scale] duration-250 ease-out-strong hover:text-white active:scale-[0.97] motion-reduce:transition-colors";
+
 export function AnimatedButton({
   href,
-  className = "",
-  onClick,
+  external = false,
   children,
 }: AnimatedButtonProps) {
-  const buttonClasses = `
-    relative 
-    overflow-hidden
-    inline-flex 
-    items-center 
-    justify-center 
-    px-8 
-    py-4 
-    rounded-full 
-    border-2 
-    border-[#27AF58] 
-    text-[#27AF58] 
-    font-medium
-    transition-colors 
-    duration-300
-    ease-in-out
-    hover:text-white
-    group
-    cursor-pointer
-    ${className}
-  `;
-
-  // Content to render inside the button
   const content = (
     <>
-      {/* This is the green fill that slides in from left */}
+      {/* 왼쪽에서 차오르는 초록 채움 */}
       <span
-        className="absolute top-0 bottom-0 left-0 -z-10 w-0 bg-[#27AF58] transition-all duration-300 ease-in-out group-hover:w-full"
+        className="absolute inset-0 -z-10 origin-left scale-x-0 bg-[#27AF58] transition-transform duration-250 ease-out-strong group-hover:scale-x-100 motion-reduce:transition-none"
         aria-hidden="true"
       />
       {children}
     </>
   );
 
-  // Return Link if href is provided, otherwise return button
-  if (href) {
+  if (external) {
     return (
-      <Link href={href} className={buttonClasses}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={animatedButtonStyles}
+      >
         {content}
-      </Link>
+        <span className="sr-only"> (새 창에서 열림)</span>
+      </a>
     );
   }
 
   return (
-    <button className={buttonClasses} onClick={onClick}>
+    <Link href={href} className={animatedButtonStyles}>
       {content}
-    </button>
+    </Link>
   );
 }

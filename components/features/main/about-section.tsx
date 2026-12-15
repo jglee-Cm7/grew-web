@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { FadeIn } from "@/lib/motion";
+import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/motion";
 
 export function AboutSection() {
   return (
@@ -13,8 +13,9 @@ export function AboutSection() {
                 <Image
                   src={"/logo/logo-image-black.svg"}
                   alt="그루 로고"
-                  layout="fill"
-                  objectFit="contain"
+                  fill
+                  sizes="(min-width: 768px) 176px, 136px"
+                  className="object-contain"
                 />
               </div>
             </div>
@@ -33,14 +34,14 @@ export function AboutSection() {
         </FadeIn>
 
         {/* Three card section */}
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-3">
+        <StaggerContainer className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-3">
           {/* Vision Card */}
-          <FadeIn delay="short">
+          <StaggerItem>
             <div className="flex h-full flex-col justify-between rounded-lg bg-gray-50 p-6 py-8 text-center shadow-sm md:py-10 lg:py-14">
               <div className="mb-6 flex justify-center">
                 <Image
                   src={"/mainpage/img-main-01.svg"}
-                  alt="비전 아이콘"
+                  alt=""
                   width={120}
                   height={120}
                 />
@@ -54,15 +55,15 @@ export function AboutSection() {
                 복음을 전합니다
               </p>
             </div>
-          </FadeIn>
+          </StaggerItem>
 
           {/* Ministry Card */}
-          <FadeIn delay="medium">
+          <StaggerItem>
             <div className="flex h-full flex-col justify-between rounded-lg bg-gray-50 p-6 py-8 text-center shadow-sm md:py-10 lg:py-14">
               <div className="mb-6 flex justify-center">
                 <Image
                   src={"/mainpage/img-main-02.svg"}
-                  alt="사역 아이콘"
+                  alt=""
                   width={120}
                   height={120}
                 />
@@ -76,15 +77,15 @@ export function AboutSection() {
                 개척 프로세스를 연구합니다
               </p>
             </div>
-          </FadeIn>
+          </StaggerItem>
 
           {/* Community Card */}
-          <FadeIn delay="long">
+          <StaggerItem>
             <div className="flex h-full flex-col justify-between rounded-lg bg-gray-50 p-6 py-8 text-center shadow-sm md:py-10 lg:py-14">
               <div className="mb-6 flex justify-center">
                 <Image
                   src={"/mainpage/img-main-03.svg"}
-                  alt="소망 아이콘"
+                  alt=""
                   width={120}
                   height={120}
                 />
@@ -98,8 +99,8 @@ export function AboutSection() {
                 개척자들을 후원합니다
               </p>
             </div>
-          </FadeIn>
-        </div>
+          </StaggerItem>
+        </StaggerContainer>
       </div>
     </section>
   );

@@ -1,70 +1,45 @@
 import Image from "next/image";
 import { ReactNode } from "react";
-import { FadeIn } from "@/lib/motion";
+import { FadeIn } from "@/components/ui/motion";
 
-// New interface for subheadings and their text
 interface SubSection {
   title: string;
   content: string | ReactNode;
 }
 
 interface FeatureSectionProps {
-  imageUrl?: string;
-  imageAlt?: string;
+  imageUrl: string;
+  /** 이미지 설명. 장식 이미지면 빈 문자열 */
+  imageAlt: string;
+  /** 이미지를 오른쪽에 둔다 (기본: 왼쪽) */
   imageOnRight?: boolean;
-  showLabel?: boolean;
+  /** 라벨 배지 문구. 없으면 배지를 그리지 않는다. */
   labelText?: string;
-  showHeading?: boolean;
+  /** 제목. 없으면 제목을 그리지 않는다. */
   headingText?: string;
   bodyText?: string | ReactNode;
-  subSections?: SubSection[]; // New prop for multiple subheadings
-  bgColor?: string;
-  textColor?: string;
-  labelColor?: string;
-  id?: string;
+  subSections?: SubSection[];
   className?: string;
 }
 
-/**
- * FeatureSection - A reusable component for displaying image and text content
- *
- * @param {Object} props
- * @param {string} props.imageUrl - Path to the image
- * @param {string} props.imageAlt - Alt text for the image
- * @param {boolean} props.imageOnRight - Whether to display image on right side (default: false)
- * @param {boolean} props.showLabel - Whether to show the label button (default: true)
- * @param {string} props.labelText - Text for the label button (default: "하나")
- * @param {boolean} props.showHeading - Whether to show the heading (default: true)
- * @param {string} props.headingText - Text for the heading
- * @param {string|ReactNode} props.bodyText - Main text content
- * @param {SubSection[]} props.subSections - Array of subheadings and their content
- * @param {string} props.bgColor - Background color (default: "white")
- * @param {string} props.textColor - Text color (default: "black")
- * @param {string} props.labelColor - Label color (default: "#27AF58")
- * @param {string} props.id - Optional ID for the section
- * @param {string} props.className - Additional CSS classes
- */
+const TEXT_COLOR = "#231916";
+const LABEL_COLOR = "#27AF58";
+
+/** 이미지와 글을 좌우로 나란히 보여 주는 섹션 */
 export function FeatureSection({
   imageUrl,
   imageAlt,
   imageOnRight = false,
-  showLabel = true,
-  labelText = "하나",
-  showHeading = true,
-  headingText = "개척자 선발",
-  bodyText = "우리는 다양한 외부전문가와 기관과 협력하여 개척자를 선발합니다. 선발된 개척자는 소정의 교육을 이수하도록 합니다. 개척자는 10명 이상에서 50명 미만의 개척멤버를 모아야 합니다.",
+  labelText,
+  headingText,
+  bodyText,
   subSections = [],
-  bgColor = "white",
-  textColor = "#231916",
-  labelColor = "#27AF58",
-  id,
   className = "",
 }: FeatureSectionProps) {
   return (
     <section
-      id={id}
       className={`w-full py-12 ${className}`}
-      style={{ backgroundColor: bgColor, color: textColor }}
+      style={{ backgroundColor: "white", color: TEXT_COLOR }}
     >
       <div className="container mx-auto max-w-screen-xl px-4">
         <div
@@ -77,31 +52,30 @@ export function FeatureSection({
             <FadeIn>
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
                 <Image
-                  src={imageUrl || "/placeholder-image.webp"}
-                  alt={imageAlt || "Feature image"}
+                  src={imageUrl}
+                  alt={imageAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   style={{ objectFit: "cover" }}
-                  priority
                 />
               </div>
             </FadeIn>
           </div>
           {/* Content Container */}
           <div className="flex w-full flex-col md:w-1/2">
-            <FadeIn direction="right">
-              {showLabel && (
+            <FadeIn>
+              {labelText && (
                 <div
                   className="mb-4 inline-block self-start rounded-full px-4 py-2 text-sm font-medium"
                   style={{
-                    color: labelColor,
-                    border: `1px solid ${labelColor}`,
+                    color: LABEL_COLOR,
+                    border: `1px solid ${LABEL_COLOR}`,
                   }}
                 >
                   {labelText}
                 </div>
               )}
-              {showHeading && (
+              {headingText && (
                 <h2 className="mb-6 text-3xl font-bold md:text-4xl">
                   {headingText}
                 </h2>
@@ -117,8 +91,8 @@ export function FeatureSection({
               {/* Subsections */}
               {subSections.length > 0 && (
                 <div className="mt-2 space-y-5">
-                  {subSections.map((subsection, index) => (
-                    <div key={index} className="mb-4">
+                  {subSections.map((subsection) => (
+                    <div key={subsection.title} className="mb-4">
                       <h3 className="mb-2 text-xl font-bold">
                         {subsection.title}
                       </h3>
