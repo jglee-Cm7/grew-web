@@ -2,6 +2,12 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
+  /* 브랜드 초록. 대비는 흰색 기준(WCAG AA: 본문 4.5, 큰 글자와 UI 3).
+     brand(2.85:1)는 장식 전용이고, 글자나 글자가 올라가는 배경에는 strong 이상을 쓴다. */
+  --color-brand: #27af58;
+  --color-brand-strong: #058631; /* 4.71:1 */
+  --color-brand-deep: #046a27; /* 6.78:1, hover와 누름 */
+
   /* 강한 ease-out: 진입, 퇴장, 누름 */
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   /* iOS 서랍 곡선: 전체 화면 메뉴 열기 */
