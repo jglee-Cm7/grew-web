@@ -120,10 +120,10 @@ function LoadedKakaoMap({
       </p>
       <Map // 지도를 표시할 Container
         id="map"
+        // 처음에는 마커들의 가운데를 보여 주고, 지도가 만들어지면 모든 마커가 들어오게 맞춘다.
         center={{
-          // 지도의 중심좌표
-          lat: 37.53809058086079,
-          lng: 126.93000719505153,
+          lat: markers.reduce((sum, m) => sum + m.lat, 0) / markers.length,
+          lng: markers.reduce((sum, m) => sum + m.lng, 0) / markers.length,
         }}
         style={{
           // 지도의 크기
@@ -131,7 +131,16 @@ function LoadedKakaoMap({
           height: "350px",
         }}
         level={8} // 지도의 확대 레벨
-        onCreate={() => setCreated(true)}
+        onCreate={(map) => {
+          setCreated(true);
+          if (markers.length < 2) return;
+          const bounds = new kakao.maps.LatLngBounds();
+          for (const m of markers) {
+            bounds.extend(new kakao.maps.LatLng(m.lat, m.lng));
+          }
+          // 마커 위 이름 말풍선이 잘리지 않게 위쪽 여백을 더 둔다.
+          map.setBounds(bounds, 100, 60, 40, 60);
+        }}
         onClick={() => setPinnedTitle(null)}
       >
         {markers.map((marker) => (
