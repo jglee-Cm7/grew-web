@@ -1,5 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { navItems, siteConfig } from "@/lib/site";
+
+const { organization } = siteConfig;
 
 export function Footer() {
   return (
@@ -23,38 +26,51 @@ export function Footer() {
             <div className="mb-6 flex flex-col space-y-1 text-sm text-gray-300 sm:space-y-3">
               {/* Company Info - Each item on its own line on mobile */}
               <div className="mb-1 flex flex-col gap-x-2 gap-y-1 sm:mb-2 sm:flex-row sm:flex-wrap sm:items-center">
-                <span className="font-medium">(사)법인 그루</span>
+                <span className="font-medium">{organization.legalName}</span>
                 <span className="hidden sm:block">|</span>
                 <div className="flex items-center">
                   <span className="font-bold">대표</span>
-                  <span>&nbsp;이정규</span>
+                  <span>&nbsp;{organization.representative}</span>
                 </div>
                 <span className="hidden sm:block">|</span>
                 <div className="flex items-center">
                   <span className="font-bold">사업자등록번호</span>
-                  <span>&nbsp;214-82-80991</span>
+                  <span>&nbsp;{organization.businessNumber}</span>
                 </div>
               </div>
 
               {/* Address */}
               <div className="mb-1 sm:mb-2">
                 <span className="font-bold">주소</span>
-                <span>
-                  &nbsp; 서울시 영등포구 경인로 71길 70 영등포 벽산디지털밸리
-                  208호
-                </span>
+                <span>&nbsp; {siteConfig.address}</span>
               </div>
 
               {/* Contact Info - Each item on its own line on mobile */}
               <div className="flex flex-col gap-x-2 gap-y-1 sm:flex-row sm:flex-wrap sm:items-center">
                 <div className="flex items-center">
                   <span className="font-bold">대표전화</span>
-                  <span>&nbsp; 02-6925-2536</span>
+                  <span>
+                    &nbsp;{" "}
+                    <a
+                      href={`tel:${siteConfig.phone.replace(/-/g, "")}`}
+                      className="hit-area [--hit-h:32px]"
+                    >
+                      {siteConfig.phone}
+                    </a>
+                  </span>
                 </div>
                 <span className="hidden sm:block">|</span>
                 <div className="flex items-center">
                   <span className="font-bold">이메일</span>
-                  <span>&nbsp; ekkang@grew.or.kr</span>
+                  <span>
+                    &nbsp;{" "}
+                    <a
+                      href={`mailto:${siteConfig.email}`}
+                      className="hit-area [--hit-h:32px]"
+                    >
+                      {siteConfig.email}
+                    </a>
+                  </span>
                 </div>
               </div>
             </div>
@@ -62,7 +78,8 @@ export function Footer() {
             {/* Social Media Icons */}
             <div className="mt-4 flex space-x-4">
               <a
-                href="https://youtube.com"
+                href={siteConfig.links.youtube}
+                className="hit-area [--hit-w:40px]"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube"
@@ -77,7 +94,8 @@ export function Footer() {
                 </svg>
               </a>
               <a
-                href="https://instagram.com"
+                href={siteConfig.links.instagram}
+                className="hit-area [--hit-w:40px]"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -98,66 +116,44 @@ export function Footer() {
           <div className="md:ml-auto md:w-7/12">
             <div className="grid grid-cols-2 gap-6 md:grid-cols-6 md:gap-2">
               <div className="col-span-1">
-                <h3 className="mb-4 font-semibold text-white">후원안내</h3>
+                <h3 className="mb-4 font-semibold text-white">
+                  <Link href="/give" className="hit-area">
+                    후원안내
+                  </Link>
+                </h3>
               </div>
 
-              <div className="col-span-1">
-                <h3 className="mb-4 font-semibold text-white">그루 소개</h3>
-                <ul className="space-y-3 text-sm text-gray-400">
-                  <li>
-                    <Link href="/vision" className="hover:text-white">
-                      우리의 비전
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/team" className="hover:text-white">
-                      섬기는 사람들
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="col-span-1">
-                <h3 className="mb-4 font-semibold text-white">그루 사역</h3>
-                <ul className="space-y-3 text-sm text-gray-400">
-                  <li>
-                    <Link href="/church-planting" className="hover:text-white">
-                      교회 개척 지원
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/planters" className="hover:text-white">
-                      개척자들을 위해
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="col-span-1">
-                <h3 className="mb-4 font-semibold text-white">자료실</h3>
-                <ul className="space-y-3 text-sm text-gray-400">
-                  <li>
-                    <Link href="/board/column" className="hover:text-white">
-                      목회 칼럼
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/board/research" className="hover:text-white">
-                      논문 및 자료
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="col-span-1">
-                <h3 className="mb-4 font-semibold text-white">교회 찾기</h3>
-              </div>
-
-              <div className="col-span-1">
-                <a href="mailto:ekkang@grew.or.kr">
-                  <h3 className="mb-4 font-semibold text-white">문의하기</h3>
-                </a>
-              </div>
+              {navItems.map((item) => (
+                <div key={item.label} className="col-span-1">
+                  <h3 className="mb-4 font-semibold text-white">
+                    {item.children ? (
+                      item.label
+                    ) : item.href.startsWith("/") ? (
+                      <Link href={item.href} className="hit-area">
+                        {item.label}
+                      </Link>
+                    ) : (
+                      <a href={item.href} className="hit-area">
+                        {item.label}
+                      </a>
+                    )}
+                  </h3>
+                  {item.children && (
+                    <ul className="space-y-3 text-sm text-gray-400">
+                      {item.children.map((child) => (
+                        <li key={child.label}>
+                          <Link
+                            href={child.href}
+                            className="hit-area [--hit-h:28px] [--hit-w:100%] hover:text-white"
+                          >
+                            {child.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         </div>
