@@ -190,7 +190,10 @@ export function HeroSection() {
           </a>
         </div>
         <div className="animate-enter-up [animation-delay:60ms]">
-          <div className="mb-8 text-sm text-white">영상보기</div>
+          {/* 사진의 밝은 부분 위에서도 흰 글자가 4.5:1 이상이 되도록 글자 뒤만 옅게 어둡게 한다 (사진 전체는 그대로) */}
+          <div className="relative isolate mb-8 text-sm text-white before:pointer-events-none before:absolute before:-inset-x-6 before:-inset-y-3 before:-z-10 before:bg-[radial-gradient(closest-side,rgb(0_0_0/0.3)_60%,transparent)]">
+            영상보기
+          </div>
         </div>
 
         {/* Logo */}

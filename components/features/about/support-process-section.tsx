@@ -66,15 +66,15 @@ export function SupportProcessSection() {
                       />
                     </div>
 
-                    {/* Yellow circle content */}
+                    {/* Yellow circle content: 노란 원(#F6FF97) 위 brand-deep 6.35:1 (brand-strong은 4.41:1로 미달) */}
                     <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center md:p-6 lg:p-8">
-                      <p className="mb-2 text-xs font-medium text-green-700 sm:text-sm md:mb-3 lg:mb-4 lg:text-base">
+                      <p className="mb-2 text-xs font-medium text-brand-deep sm:text-sm md:mb-3 lg:mb-4 lg:text-base">
                         재정적 지원
                       </p>
-                      <p className="mb-2 text-xs text-green-700 sm:text-sm md:mb-3 lg:mb-4 lg:text-base">
+                      <p className="mb-2 text-xs text-brand-deep sm:text-sm md:mb-3 lg:mb-4 lg:text-base">
                         멘토링, 교육 지원
                       </p>
-                      <p className="text-xs text-green-700 sm:text-sm lg:text-base">
+                      <p className="text-xs text-brand-deep sm:text-sm lg:text-base">
                         목회 전문 지식의 연구
                       </p>
                     </div>

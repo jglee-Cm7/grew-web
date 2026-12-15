@@ -226,7 +226,7 @@ export default async function PostPage({ params }: PostPageProps) {
           {prev ? (
             <Link
               href={boardPostHref(categorySlug, prev.slug.current)}
-              className="group flex items-center gap-2 rounded-lg border border-gray-200 p-4 transition-colors hover:border-green-300 hover:bg-green-50"
+              className="group flex items-center gap-2 rounded-lg border border-gray-200 p-4 transition-colors hover:border-brand/50 hover:bg-brand/5"
             >
               <ChevronLeft className="h-5 w-5 shrink-0 text-gray-400 group-hover:text-brand-deep" />
               <div className="min-w-0">
@@ -243,7 +243,7 @@ export default async function PostPage({ params }: PostPageProps) {
           {next ? (
             <Link
               href={boardPostHref(categorySlug, next.slug.current)}
-              className="group flex items-center justify-end gap-2 rounded-lg border border-gray-200 p-4 text-right transition-colors hover:border-green-300 hover:bg-green-50"
+              className="group flex items-center justify-end gap-2 rounded-lg border border-gray-200 p-4 text-right transition-colors hover:border-brand/50 hover:bg-brand/5"
             >
               <div className="min-w-0">
                 <span className="text-xs text-gray-500">다음 글</span>

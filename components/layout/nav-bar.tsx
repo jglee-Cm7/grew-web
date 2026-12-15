@@ -132,10 +132,11 @@ export function Navbar() {
   const minimalHide = minimal
     ? "invisible opacity-0 transition-[opacity,visibility] duration-200 ease-out-strong"
     : "opacity-100 transition-opacity duration-200 ease-out-strong";
+  // 밑줄: 흰 배경에서는 UI 기준(3:1)을 넘는 진한 초록(4.7:1), 사진 위에서는 밝은 브랜드 초록
   const underline = (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 bg-green-500 transition-transform duration-200 ease-out-strong group-hover:scale-x-100 group-focus-visible:scale-x-100 group-aria-expanded:scale-x-100 motion-reduce:transition-none"
+      className={`pointer-events-none absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 ${solid ? "bg-brand-strong" : "bg-brand"} transition-transform duration-200 ease-out-strong group-hover:scale-x-100 group-focus-visible:scale-x-100 group-aria-expanded:scale-x-100 motion-reduce:transition-none`}
     />
   );
 

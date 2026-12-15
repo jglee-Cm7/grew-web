@@ -82,7 +82,7 @@ export function Tabs({ tabs, defaultTab, label }: TabsProps) {
               tabIndex={selected ? 0 : -1}
               onClick={() => select(tab.id)}
               onKeyDown={(event) => onKeyDown(event, index)}
-              className={`min-w-fit flex-1 cursor-pointer rounded-lg px-3 py-4 text-center text-base font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 ${selected ? "bg-brand-strong text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"}`}
+              className={`min-w-fit flex-1 cursor-pointer rounded-lg px-3 py-4 text-center text-base font-medium transition-[background-color,color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-deep ${selected ? "bg-brand-strong text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"}`}
             >
               {tab.label}
             </button>
