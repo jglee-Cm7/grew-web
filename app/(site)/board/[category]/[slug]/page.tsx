@@ -119,7 +119,7 @@ export async function generateMetadata({
       title,
       description,
       url: boardPostHref(categorySlug, post.slug.current),
-      siteName: "그루Grew",
+      siteName: "그루 Grew",
       locale: "ko_KR",
       publishedTime: post.publishedAt,
       authors: post.author ? [post.author] : undefined,

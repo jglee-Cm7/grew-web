@@ -12,7 +12,7 @@ export function Footer() {
         <div className="mb-8">
           <Image
             src={"/logo/logo-white-image-green-text.svg"}
-            alt="그루Grew 로고"
+            alt="그루 Grew 로고"
             width={120}
             height={40}
             style={{ objectFit: "contain" }}

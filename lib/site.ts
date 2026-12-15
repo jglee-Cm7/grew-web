@@ -6,7 +6,7 @@ import type { BoardCategorySlug } from "@/components/features/board/categories";
  * 내비게이션, 푸터, 후원 페이지에 흩어져 있던 값을 그대로 옮겨 왔다.
  */
 export const siteConfig = {
-  name: "그루Grew",
+  name: "그루 Grew",
   url: "https://grew.or.kr",
   email: "ekkang@grew.or.kr",
   phone: "02-6925-2536",
