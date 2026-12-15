@@ -14,7 +14,7 @@ export function NotFoundContent() {
       <p className="mb-8 text-gray-600">주소가 바뀌었거나 없는 페이지입니다.</p>
       <Link
         href="/"
-        className="inline-flex min-h-11 items-center rounded-md bg-green-600 px-6 text-white transition-colors hover:bg-green-700"
+        className="inline-flex min-h-11 items-center rounded-md bg-brand-strong px-6 text-white transition-colors hover:bg-brand-deep"
       >
         홈으로
       </Link>

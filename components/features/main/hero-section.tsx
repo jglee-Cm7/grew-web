@@ -126,6 +126,11 @@ export function HeroSection() {
         <div
           className={`pointer-events-none absolute inset-0 bg-black transition-opacity duration-300 ease-out-strong ${isPlaying ? "opacity-0" : "opacity-40"}`}
         ></div>
+        {/* 투명 내비의 흰 글자가 넓은 화면(2560px 등)에서도 4.5:1 이상이 되도록 상단 96px만 조금 더 어둡게 한다 */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 top-0 hidden h-24 bg-linear-to-b from-black/10 via-black/10 via-45% to-transparent transition-opacity duration-300 ease-out-strong md:block ${isPlaying ? "opacity-0" : "opacity-100"}`}
+        />
       </div>
 
       {/* Content Container */}

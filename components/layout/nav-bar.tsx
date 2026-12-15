@@ -123,7 +123,10 @@ export function Navbar() {
     closeTimer.current = window.setTimeout(() => setActiveDropdown(null), 120);
   };
 
-  const topLinkColor = solid ? "text-gray-700" : "text-white";
+  // 흰 배경에서는 hover를 진한 초록(4.7:1)으로, 사진 위에서는 초록 글자가 묻히므로 흰색을 유지하고 밑줄로만 표시한다
+  const topLinkColor = solid
+    ? "text-gray-700 hover:text-brand-strong"
+    : "text-white";
   // 숨길 때는 opacity가 끝난 뒤 visibility가 바뀌고, 보일 때는 바로 바뀐다.
   // 자리는 그대로 두어 후원 버튼이 움직이지 않는다. 움직임이 없어 동작 줄이기에서도 유지한다.
   const minimalHide = minimal
@@ -175,7 +178,7 @@ export function Navbar() {
           {/* Navigation - right side with responsive width */}
           <div className="hidden items-center space-x-8 md:flex lg:space-x-10">
             {navItems.map((item, index) => {
-              const topClass = `group relative font-medium transition-colors duration-200 ease-out-strong ${topLinkColor} hover:text-green-600`;
+              const topClass = `group relative font-medium transition-colors duration-200 ease-out-strong ${topLinkColor}`;
 
               if (!item.children) {
                 return (
@@ -281,7 +284,7 @@ export function Navbar() {
                           pathname === child.href ? "page" : undefined
                         }
                         onClick={() => setActiveDropdown(null)}
-                        className="block px-2 py-2 text-center text-sm text-gray-700 hover:bg-gray-50 hover:text-green-600"
+                        className="block px-2 py-2 text-center text-sm text-gray-700 hover:bg-gray-50 hover:text-brand-deep"
                       >
                         {child.label}
                       </Link>
@@ -295,7 +298,7 @@ export function Navbar() {
             <Link
               href="/give"
               aria-current={pathname === "/give" ? "page" : undefined}
-              className="rounded-md bg-green-500 px-3 py-2 font-medium text-white hover:bg-green-600 lg:px-4 lg:py-2"
+              className="rounded-md bg-brand-strong px-3 py-2 font-medium text-white hover:bg-brand-deep lg:px-4 lg:py-2"
             >
               후원안내
             </Link>
@@ -427,7 +430,7 @@ export function Navbar() {
               }
 
               const linkClass =
-                "hit-area mb-6 block text-xl font-bold text-gray-700 hover:text-green-600";
+                "hit-area mb-6 block text-xl font-bold text-gray-700 hover:text-brand-strong";
               return (
                 <div key={item.label}>
                   {isInternal(item.href) ? (
@@ -461,7 +464,7 @@ export function Navbar() {
             <Link
               href="/give"
               aria-current={pathname === "/give" ? "page" : undefined}
-              className="rounded-full bg-green-500 px-16 py-3 text-center font-medium text-white hover:bg-green-600"
+              className="rounded-full bg-brand-strong px-16 py-3 text-center font-medium text-white hover:bg-brand-deep"
               onClick={() => closeMenu(pathname === "/give")}
             >
               후원하기

@@ -31,7 +31,7 @@ export default function Error({
           <button
             type="button"
             onClick={() => reset()}
-            className="inline-flex min-h-11 items-center rounded-md bg-green-600 px-6 text-white transition-colors hover:bg-green-700"
+            className="inline-flex min-h-11 items-center rounded-md bg-brand-strong px-6 text-white transition-colors hover:bg-brand-deep"
           >
             다시 시도
           </button>

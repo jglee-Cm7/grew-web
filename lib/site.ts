@@ -27,9 +27,8 @@ export const siteConfig = {
     /** 사역 후원하기 (구글 폼) */
     volunteerForm:
       "https://docs.google.com/forms/d/1WJ3JwxnakQSAF51ZUXE3LYrLADzBVwxRmxSTcAScwuA",
-    /** 푸터 SNS: 현재 값은 기본 주소이며 실제 채널 주소가 아님 */
-    youtube: "https://youtube.com",
-    instagram: "https://instagram.com",
+    /** 푸터 SNS (인스타그램 계정은 없음) */
+    youtube: "https://www.youtube.com/@Grew-h1z",
   },
 } as const;
 

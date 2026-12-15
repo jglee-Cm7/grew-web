@@ -29,6 +29,12 @@ export function PageHeader({
 
       {/* Overlay */}
       <div className="absolute inset-0 bg-black opacity-30" />
+      {/* 투명 내비의 흰 글자가 밝은 사진 위에서도 4.5:1 이상이 되도록 상단 96px만 조금 더 어둡게 한다.
+          모바일 내비에는 글자 메뉴가 없어(아이콘 3:1 충족) md 이상에서만 깐다. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 hidden h-24 bg-linear-to-b from-black/25 via-black/20 via-45% to-transparent md:block"
+      />
 
       {/* Content container */}
       <div className="absolute inset-0 flex items-center justify-center px-4 sm:px-6 md:px-8 lg:px-12">
