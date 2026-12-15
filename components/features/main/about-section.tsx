@@ -33,17 +33,19 @@ export function AboutSection() {
           </div>
         </FadeIn>
 
-        {/* Three card section */}
+        {/* Three card section
+            아이콘은 표시 폭(120px)의 3배 이상으로 만든 WebP라 최적화를 거치지 않고 그대로 내보낸다. */}
         <StaggerContainer className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-3">
           {/* Vision Card */}
           <StaggerItem>
             <div className="flex h-full flex-col justify-between rounded-lg bg-gray-50 p-6 py-8 text-center shadow-sm md:py-10 lg:py-14">
               <div className="mb-6 flex justify-center">
                 <Image
-                  src={"/mainpage/img-main-01.svg"}
+                  src="/mainpage/img-main-01.webp"
                   alt=""
                   width={120}
                   height={120}
+                  unoptimized
                 />
               </div>
               <h3 className="mb-3 text-xl font-bold">우리의 비전</h3>
@@ -62,10 +64,11 @@ export function AboutSection() {
             <div className="flex h-full flex-col justify-between rounded-lg bg-gray-50 p-6 py-8 text-center shadow-sm md:py-10 lg:py-14">
               <div className="mb-6 flex justify-center">
                 <Image
-                  src={"/mainpage/img-main-02.svg"}
+                  src="/mainpage/img-main-02.webp"
                   alt=""
                   width={120}
                   height={120}
+                  unoptimized
                 />
               </div>
               <h3 className="mb-3 text-xl font-bold">우리의 사역</h3>
@@ -84,10 +87,11 @@ export function AboutSection() {
             <div className="flex h-full flex-col justify-between rounded-lg bg-gray-50 p-6 py-8 text-center shadow-sm md:py-10 lg:py-14">
               <div className="mb-6 flex justify-center">
                 <Image
-                  src={"/mainpage/img-main-03.svg"}
+                  src="/mainpage/img-main-03.webp"
                   alt=""
                   width={120}
                   height={120}
+                  unoptimized
                 />
               </div>
               <h3 className="mb-3 text-xl font-bold">우리의 소망</h3>
