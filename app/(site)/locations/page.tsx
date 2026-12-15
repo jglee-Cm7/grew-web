@@ -4,6 +4,7 @@ import { KakaoMap } from "@/components/features/locations/kakao-map";
 
 export const metadata: Metadata = {
   title: "교회 찾기",
+  description: "그루와 함께하는 교회의 위치를 지도에서 확인하세요.",
 };
 
 export default function LocationsPage() {

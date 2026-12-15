@@ -8,6 +8,9 @@ import type { BoardCategorySlug } from "@/components/features/board/categories";
 export const siteConfig = {
   name: "그루 Grew",
   url: "https://grew.or.kr",
+  /** 검색 결과와 공유 미리보기의 기본 설명 (홈 페이지 설명) */
+  description:
+    "그루(Grew)는 대한민국의 새로운 교회를 개척하고 분립하는 일을 지원하는 기관입니다. 개척자를 선발해 재정, 멘토링, 교육을 지원하고 개척 프로세스를 연구합니다.",
   email: "ekkang@grew.or.kr",
   phone: "02-6925-2536",
   address: "서울시 영등포구 경인로 71길 70 영등포 벽산디지털밸리 208호",
