@@ -136,7 +136,7 @@ export function Navbar() {
   const underline = (
     <span
       aria-hidden="true"
-      className={`pointer-events-none absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 ${solid ? "bg-brand-strong" : "bg-brand"} transition-transform duration-200 ease-out-strong group-hover:scale-x-100 group-focus-visible:scale-x-100 group-aria-expanded:scale-x-100 motion-reduce:transition-none`}
+      className={`pointer-events-none absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 ${solid ? "bg-brand-strong" : "bg-white"} transition-transform duration-200 ease-out-strong group-hover:scale-x-100 group-focus-visible:scale-x-100 group-aria-expanded:scale-x-100 motion-reduce:transition-none`}
     />
   );
 
