@@ -153,8 +153,9 @@ export function Navbar() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo - left side: 두 장을 겹쳐 두고 opacity만 바꾼다 */}
           <div inert={minimal} className={`flex-shrink-0 ${minimalHide}`}>
-            <Link href="/" aria-label="그루 홈">
-              <div className="relative h-8 w-28 sm:w-36">
+            <Link href="/" aria-label="그루 홈" className="block w-28 sm:w-36">
+              {/* 부제가 없는 컬러 로고도 흰 로고의 글자 폭(약 92px)에 맞춘다. */}
+              <div className="relative mx-auto h-8 w-24">
                 <Image
                   src="/logo/logo-white-all.svg"
                   alt=""
