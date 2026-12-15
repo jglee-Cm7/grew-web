@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useNavSolid } from "./nav-theme";
+import { useNavMinimal, useNavSolid } from "./nav-theme";
 import { navItems } from "@/lib/site";
 
 /** 헤더를 불투명으로 바꾸는 스크롤 기준(px) */
@@ -28,6 +28,9 @@ export function Navbar() {
   );
   const forcedSolid = useNavSolid();
   const solid = scrolled || forcedSolid;
+  // 히어로 영상 재생 중: 로고와 메뉴를 숨기고 후원 버튼만 남긴다.
+  // 스크롤해 내비가 불투명해지면 다시 모두 보인다.
+  const minimal = useNavMinimal() && !solid;
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -121,6 +124,11 @@ export function Navbar() {
   };
 
   const topLinkColor = solid ? "text-gray-700" : "text-white";
+  // 숨길 때는 opacity가 끝난 뒤 visibility가 바뀌고, 보일 때는 바로 바뀐다.
+  // 자리는 그대로 두어 후원 버튼이 움직이지 않는다. 움직임이 없어 동작 줄이기에서도 유지한다.
+  const minimalHide = minimal
+    ? "invisible opacity-0 transition-[opacity,visibility] duration-200 ease-out-strong"
+    : "opacity-100 transition-opacity duration-200 ease-out-strong";
   const underline = (
     <span
       aria-hidden="true"
@@ -140,7 +148,7 @@ export function Navbar() {
         {/* Main navbar row with logo and navigation */}
         <div className="flex h-16 items-center justify-between">
           {/* Logo - left side: 두 장을 겹쳐 두고 opacity만 바꾼다 */}
-          <div className="flex-shrink-0">
+          <div inert={minimal} className={`flex-shrink-0 ${minimalHide}`}>
             <Link href="/" aria-label="그루 홈">
               <div className="relative h-8 w-28 sm:w-36">
                 <Image
@@ -171,7 +179,11 @@ export function Navbar() {
 
               if (!item.children) {
                 return (
-                  <div key={item.label} className="group relative">
+                  <div
+                    key={item.label}
+                    inert={minimal}
+                    className={`group relative ${minimalHide}`}
+                  >
                     {isInternal(item.href) ? (
                       <Link
                         href={item.href}
@@ -198,7 +210,8 @@ export function Navbar() {
               return (
                 <div
                   key={item.label}
-                  className="group relative"
+                  inert={minimal}
+                  className={`group relative ${minimalHide}`}
                   onPointerEnter={(e) => {
                     if (e.pointerType === "mouse") openDropdown(item.label);
                   }}

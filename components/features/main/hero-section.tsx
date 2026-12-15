@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useMinimalNav } from "@/components/layout/nav-theme";
 
 const VIDEO_SRC = "/mainpage/brand-film.webm";
 const YOUTUBE_URL = "https://www.youtube.com/watch?v=HYDR6OVdzZw";
@@ -11,6 +12,8 @@ type Status = "idle" | "loading" | "playing";
 
 export function HeroSection() {
   const [status, setStatus] = useState<Status>("idle");
+  // 영상이 실제로 흘러가는 중인지. 일시정지(컨트롤, ESC, 스크롤 자동 정지)와 종료에서 false.
+  const [running, setRunning] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const playButtonRef = useRef<HTMLButtonElement>(null);
@@ -79,6 +82,9 @@ export function HeroSection() {
 
   const isPlaying = status === "playing";
 
+  // 재생 중에는 내비의 로고와 메뉴를 숨겨 영상을 가리지 않게 한다 (인라인 재생은 1024px 이상만 있다).
+  useMinimalNav(isPlaying && running);
+
   return (
     <section
       ref={sectionRef}
@@ -99,9 +105,14 @@ export function HeroSection() {
           ref={videoRef}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ease-out-strong ${isPlaying ? "opacity-100" : "opacity-0"}`}
           preload="none"
-          onPlaying={() => setStatus("playing")}
+          onPlaying={() => {
+            setStatus("playing");
+            setRunning(true);
+          }}
+          onPause={() => setRunning(false)}
           onEnded={() => {
             restoreFocus.current = true;
+            setRunning(false);
             setStatus("idle");
           }}
           playsInline
