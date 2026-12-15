@@ -49,7 +49,7 @@ export default function GivePage() {
         <StaggerItem>
           <InfoBox
             heading="재산기부"
-            mainText="수도권 내외 인큐베이팅 센터 설립을 위해 후원자가 소유하고 있는 재산 일부(토지, 건물 등)를 후원하고, 이를 통해 그루가 선 정한 개척교회는 그 장소에서 초기 사역(최대 3년) 진행"
+            mainText="수도권 내외 인큐베이팅 센터 설립을 위해 후원자가 소유하고 있는 재산 일부(토지, 건물 등)를 후원하고, 이를 통해 그루가 선정한 개척교회는 그 장소에서 초기 사역(최대 3년) 진행"
           />
         </StaggerItem>
         <StaggerItem>

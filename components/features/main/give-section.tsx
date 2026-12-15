@@ -25,7 +25,7 @@ export function GiveSection() {
           <div>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button href="/give#physical">물질 후원하기</Button>
-              <Button href="/give#service">사역참여 후원하기</Button>
+              <Button href="/give#service">사역 후원하기</Button>
             </div>
           </div>
         </FadeIn>

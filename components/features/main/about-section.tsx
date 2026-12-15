@@ -27,7 +27,7 @@ export function AboutSection() {
               <p className="text-lg leading-relaxed text-[#646464]">
                 그루(Grew)는 대한민국의 도시에서 새로운 교회를 개척하고
                 <br className="hidden md:block" />
-                분립하는 일을 지향하는 기관입니다.
+                분립하는 일을 지원하는 기관입니다.
               </p>
             </div>
           </div>
@@ -50,7 +50,7 @@ export function AboutSection() {
               <p className="text-sm leading-relaxed text-gray-600">
                 교회 개척을 통해
                 <br />
-                도시의 방향하는 사람들에게
+                도시의 방황하는 사람들에게
                 <br />
                 복음을 전합니다
               </p>
