@@ -44,6 +44,10 @@
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
+  /* 마지막 줄에 한 어절만 남지 않게 줄바꿈 위치를 고른다(지원하지 않는 브라우저는 기존과 같음) */
+  :where(p, h1, h2, h3, h4, li, figcaption) {
+    text-wrap: pretty;
+  }
 }
 
 /* 고정 헤더(64px) 아래로 포커스, 앵커, scrollIntoView 대상이 숨지 않게 */
