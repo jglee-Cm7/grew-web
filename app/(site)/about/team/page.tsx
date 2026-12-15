@@ -1,6 +1,11 @@
-import { PageHeader } from "@/components/layout";
-import { StaffCard, StaffMember } from "@/components/ui";
-import { FadeIn, StaggerContainer, StaggerItem } from "@/lib/motion";
+import type { Metadata } from "next";
+import { PageHeader } from "@/components/layout/page-header";
+import { StaffCard, type StaffMember } from "@/components/ui/staff-card";
+import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/motion";
+
+export const metadata: Metadata = {
+  title: "섬기는 사람들",
+};
 
 export default function AboutTeamPage() {
   const staffMembers: StaffMember[] = [
@@ -27,7 +32,7 @@ export default function AboutTeamPage() {
     },
   ];
   return (
-    <main>
+    <div>
       <PageHeader backgroundImage="/pageheaders/about-team-bg.webp">
         섬기는 사람들
       </PageHeader>
@@ -36,7 +41,7 @@ export default function AboutTeamPage() {
           <FadeIn delay="short">
             <h2 className="mb-8 text-3xl font-bold">자문단</h2>
           </FadeIn>
-          <StaggerContainer delay={0.2}>
+          <StaggerContainer>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {staffMembers.map((member) => (
                 <StaggerItem key={member.id}>
@@ -47,6 +52,6 @@ export default function AboutTeamPage() {
           </StaggerContainer>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

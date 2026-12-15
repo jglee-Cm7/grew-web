@@ -1,12 +1,22 @@
+import type { Metadata } from "next";
 import Image from "next/image";
-import { PageHeader } from "@/components/layout";
-import { SupportProcessSection } from "@/components/features";
-import { FadeIn } from "@/lib/motion";
+import { PageHeader } from "@/components/layout/page-header";
+import { SupportProcessSection } from "@/components/features/about/support-process-section";
+import { FadeIn } from "@/components/ui/motion";
+
+export const metadata: Metadata = {
+  title: "우리의 비전",
+  description:
+    "그루(Grew)는 대한민국의 도시에서 새로운 교회를 개척하고 분립하는 일을 지원하는 기관입니다.",
+};
 
 export default function AboutVisionPage() {
   return (
-    <main>
-      <PageHeader backgroundImage={"/pageheaders/about-vision-bg.webp"}>
+    <div>
+      <PageHeader
+        backgroundImage={"/pageheaders/about-vision-bg.webp"}
+        titleAs="p"
+      >
         우리의 비전
       </PageHeader>
       <FadeIn>
@@ -16,7 +26,7 @@ export default function AboutVisionPage() {
             <div className="relative h-[140px] w-[140px] md:h-[160px] md:w-[160px] lg:h-[200px] lg:w-[200px]">
               <Image
                 src={"/logo/logo-img-name-text.svg"}
-                alt="Grew Logo"
+                alt="그루 로고"
                 fill
                 priority
                 className="object-contain"
@@ -49,9 +59,9 @@ export default function AboutVisionPage() {
         <div className="relative flex min-h-[600px] w-full items-center justify-center py-20 md:min-h-[800px] md:py-32">
           <Image
             src="/about-page/bg-who-01.webp"
-            alt="왜 도시인가 배경"
+            alt=""
             fill
-            priority
+            sizes="100vw"
             className="z-0 object-cover"
           />
           <div className="relative z-20 flex h-full w-full flex-col items-center justify-center px-4">
@@ -100,6 +110,6 @@ export default function AboutVisionPage() {
           </div>
         </div>
       </FadeIn>
-    </main>
+    </div>
   );
 }

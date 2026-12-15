@@ -1,11 +1,17 @@
-// app/church-planting/page.tsx
-import { PageHeader } from "@/components/layout";
-import { ChurchPlantingTabs } from "@/components/features";
-import { FadeIn } from "@/lib/motion";
+import type { Metadata } from "next";
+import { PageHeader } from "@/components/layout/page-header";
+import { ChurchPlantingTabs } from "@/components/features/ministry/church-planting-tabs";
+import { FadeIn } from "@/components/ui/motion";
+
+export const metadata: Metadata = {
+  title: "교회 개척 지원",
+  description:
+    "그루는 프런트오피스와 백오피스로 나누어 교회의 필요를 돕고자 합니다.",
+};
 
 export default function ChurchPlantingPage() {
   return (
-    <main>
+    <div>
       <PageHeader backgroundImage="/pageheaders/church-planting-bg.webp">
         교회 개척 지원
       </PageHeader>
@@ -25,6 +31,6 @@ export default function ChurchPlantingPage() {
       <section className="px-4 pb-20">
         <ChurchPlantingTabs />
       </section>
-    </main>
+    </div>
   );
 }

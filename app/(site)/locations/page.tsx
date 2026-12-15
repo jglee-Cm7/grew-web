@@ -1,5 +1,10 @@
-import { PageHeader } from "@/components/layout";
-import { KakaoMap } from "@/components/features";
+import type { Metadata } from "next";
+import { PageHeader } from "@/components/layout/page-header";
+import { KakaoMap } from "@/components/features/locations/kakao-map";
+
+export const metadata: Metadata = {
+  title: "교회 찾기",
+};
 
 export default function LocationsPage() {
   const locations = [
@@ -16,7 +21,7 @@ export default function LocationsPage() {
   ];
 
   return (
-    <main>
+    <div>
       <PageHeader backgroundImage="/pageheaders/church-planting-bg.webp">
         교회 찾기
       </PageHeader>
@@ -28,6 +33,6 @@ export default function LocationsPage() {
           <KakaoMap markers={locations} />
         </div>
       </section>
-    </main>
+    </div>
   );
 }
