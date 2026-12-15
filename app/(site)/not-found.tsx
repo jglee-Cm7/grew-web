@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   robots: null,
   alternates: null,
   openGraph: null,
+  description: null,
+  twitter: null,
 };
 
 export default function NotFound() {
