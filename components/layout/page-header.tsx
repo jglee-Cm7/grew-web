@@ -1,90 +1,46 @@
-import { ReactNode } from "react";
-import Image from "next/image";
-import { StaticImageData } from "next/image";
-import { FadeIn } from "@/lib/motion";
+import type { ReactNode } from "react";
+import Image, { type StaticImageData } from "next/image";
 
 interface PageHeaderProps {
   backgroundImage: StaticImageData | string;
   children: ReactNode;
-  height?: string;
-  overlayColor?: string;
-  overlayOpacity?: number;
-  textColor?: string;
-  textPosition?: "center" | "left" | "right";
-  textAlignment?: "center" | "left" | "right";
-  priority?: boolean;
+  /** 본문에 이미 h1이 있는 페이지는 "p"로 내려 h1이 한 개만 남게 한다 */
+  titleAs?: "h1" | "p";
 }
 
 export function PageHeader({
   backgroundImage,
   children,
-  height = "400px",
-  overlayColor = "#000",
-  overlayOpacity = 0.3,
-  textColor = "#fff",
-  textPosition = "center",
-  textAlignment = "center",
-  priority = true,
+  titleAs: Title = "h1",
 }: PageHeaderProps) {
-  // Calculate text positioning
-  const getTextPosition = () => {
-    switch (textPosition) {
-      case "left":
-        return "justify-start";
-      case "right":
-        return "justify-end";
-      default:
-        return "justify-center";
-    }
-  };
-
-  // Calculate text alignment
-  const getTextAlignment = () => {
-    switch (textAlignment) {
-      case "left":
-        return "text-left";
-      case "right":
-        return "text-right";
-      default:
-        return "text-center";
-    }
-  };
-
   return (
-    <div className="relative w-full overflow-hidden" style={{ height }}>
-      {/* Background Image using Next.js Image */}
+    <div className="relative h-[400px] w-full overflow-hidden">
+      {/* 배경 이미지 (장식) */}
       <div className="absolute inset-0">
         <Image
           src={backgroundImage}
-          alt="Page header background"
+          alt=""
           fill
           sizes="100vw"
           style={{ objectFit: "cover", objectPosition: "center" }}
-          priority={priority}
+          preload
         />
       </div>
 
       {/* Overlay */}
+      <div className="absolute inset-0 bg-black opacity-30" />
+      {/* 투명 내비의 흰 글자가 밝은 사진 위에서도 4.5:1 이상이 되도록 상단 96px만 조금 더 어둡게 한다.
+          모바일 내비에는 글자 메뉴가 없어(아이콘 3:1 충족) md 이상에서만 깐다. */}
       <div
-        className="absolute inset-0"
-        style={{
-          backgroundColor: overlayColor,
-          opacity: overlayOpacity,
-        }}
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 hidden h-24 bg-linear-to-b from-black/25 via-black/20 via-45% to-transparent md:block"
       />
 
       {/* Content container */}
-      <div
-        className={`absolute inset-0 flex items-center ${getTextPosition()} px-4 sm:px-6 md:px-8 lg:px-12`}
-      >
-        <FadeIn direction="down">
-          <div
-            className={`relative z-10 w-full max-w-5xl ${getTextAlignment()} pt-30 text-3xl font-bold md:text-4xl lg:text-5xl`}
-            style={{ color: textColor }}
-          >
-            {children}
-          </div>
-        </FadeIn>
+      <div className="absolute inset-0 flex items-center justify-center px-4 sm:px-6 md:px-8 lg:px-12">
+        <Title className="relative z-10 w-full max-w-5xl animate-enter-down pt-30 text-center text-3xl font-bold text-white md:text-4xl lg:text-5xl">
+          {children}
+        </Title>
       </div>
     </div>
   );

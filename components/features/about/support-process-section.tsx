@@ -1,40 +1,14 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { FadeIn } from "@/lib/motion";
+import { FadeIn } from "@/components/ui/motion";
 
 export function SupportProcessSection() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
   return (
     <section className="relative flex w-full flex-col items-center overflow-hidden">
       {/* Wrapper for the entire green background */}
       <div className="w-full">
         {/* Green background container with no internal padding */}
         <FadeIn>
-          <div
-            className="relative w-full bg-top bg-no-repeat"
-            style={{
-              backgroundImage: isMobile
-                ? "url(/about-page/green-bg-mobile.svg)"
-                : "url(/about-page/green-bg-desktop.svg)",
-              backgroundSize: "100% auto",
-            }}
-          >
+          <div className="relative w-full bg-brand-deep bg-[url(/about-page/green-bg-mobile.svg)] bg-[length:100%_auto] bg-top bg-no-repeat md:bg-[url(/about-page/green-bg-desktop.svg)]">
             {/* Content container with padding - this doesn't have a background */}
             <div className="flex w-full flex-col items-center px-4 pt-8 pb-0 md:pt-8 md:pb-0 lg:pt-16 lg:pb-0">
               {/* Content layout with fully responsive classes */}
@@ -48,10 +22,10 @@ export function SupportProcessSection() {
 
                   {/* White Circle with responsive sizing */}
                   <div className="relative">
-                    <div className="h-[200px] w-[200px] md:h-[220px] md:w-[220px] lg:h-[260px] lg:w-[260px]">
+                    <div className="aspect-square w-[12.5rem] max-w-full md:w-[13.75rem] lg:w-[16.25rem]">
                       <Image
                         src={"/about-page/white-circle.svg"}
-                        alt="White circle"
+                        alt=""
                         fill
                         className="object-contain"
                       />
@@ -59,13 +33,13 @@ export function SupportProcessSection() {
 
                     {/* White circle content */}
                     <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center md:p-6 lg:p-8">
-                      <p className="mb-2 text-xs font-medium text-green-600 sm:text-sm md:mb-3 lg:mb-4 lg:text-base">
+                      <p className="mb-2 text-xs font-medium text-brand-strong sm:text-sm md:mb-3 lg:mb-4 lg:text-base">
                         자금의 부족
                       </p>
-                      <p className="mb-2 text-xs text-green-600 sm:text-sm md:mb-3 lg:mb-4 lg:text-base">
+                      <p className="mb-2 text-xs text-brand-strong sm:text-sm md:mb-3 lg:mb-4 lg:text-base">
                         멘토링 받을 사람이 없음
                       </p>
-                      <p className="text-xs text-green-600 sm:text-sm lg:text-base">
+                      <p className="text-xs text-brand-strong sm:text-sm lg:text-base">
                         목회 전문 지식의 부족
                       </p>
                     </div>
@@ -73,7 +47,7 @@ export function SupportProcessSection() {
                 </div>
                 {/* Middle arrows - responsive sizing and rotation */}
                 <div className="relative mb-8 h-16 w-16 rotate-90 md:rotate-0 md:self-center lg:h-20 lg:w-20">
-                  <Image src={"/about-page/arrows.svg"} alt="Arrows" fill />
+                  <Image src={"/about-page/arrows.svg"} alt="" fill />
                 </div>
                 {/* Right column */}
                 <div className="flex flex-col items-center md:w-5/12 md:scale-90 lg:scale-100">
@@ -83,24 +57,24 @@ export function SupportProcessSection() {
 
                   {/* Yellow Circle with responsive sizing */}
                   <div className="relative">
-                    <div className="h-[200px] w-[200px] md:h-[220px] md:w-[220px] lg:h-[260px] lg:w-[260px]">
+                    <div className="aspect-square w-[12.5rem] max-w-full md:w-[13.75rem] lg:w-[16.25rem]">
                       <Image
                         src={"/about-page/yellow-circle.svg"}
-                        alt="Yellow circle"
+                        alt=""
                         fill
                         className="object-contain"
                       />
                     </div>
 
-                    {/* Yellow circle content */}
+                    {/* Yellow circle content: 노란 원(#F6FF97) 위 brand-deep 6.35:1 (brand-strong은 4.41:1로 미달) */}
                     <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center md:p-6 lg:p-8">
-                      <p className="mb-2 text-xs font-medium text-green-700 sm:text-sm md:mb-3 lg:mb-4 lg:text-base">
+                      <p className="mb-2 text-xs font-medium text-brand-deep sm:text-sm md:mb-3 lg:mb-4 lg:text-base">
                         재정적 지원
                       </p>
-                      <p className="mb-2 text-xs text-green-700 sm:text-sm md:mb-3 lg:mb-4 lg:text-base">
+                      <p className="mb-2 text-xs text-brand-deep sm:text-sm md:mb-3 lg:mb-4 lg:text-base">
                         멘토링, 교육 지원
                       </p>
-                      <p className="text-xs text-green-700 sm:text-sm lg:text-base">
+                      <p className="text-xs text-brand-deep sm:text-sm lg:text-base">
                         목회 전문 지식의 연구
                       </p>
                     </div>
@@ -111,12 +85,8 @@ export function SupportProcessSection() {
           </div>
           {/* Bottom green background */}
           <div
-            className="relative h-24 w-full bg-top bg-no-repeat md:h-20 lg:h-24 xl:h-30"
+            className="relative h-24 w-full bg-[url(/about-page/green-bg-mobile-bottom.svg)] bg-[length:100%_auto] bg-top bg-no-repeat md:h-20 md:bg-[url(/about-page/green-bg-desktop-bottom.svg)] lg:h-24 xl:h-30"
             style={{
-              backgroundImage: isMobile
-                ? "url(/about-page/green-bg-mobile-bottom.svg)"
-                : "url(/about-page/green-bg-desktop-bottom.svg)",
-              backgroundSize: "100% auto",
               marginTop: "-2px", // Ensure overlap with top background
             }}
           ></div>
@@ -130,7 +100,7 @@ export function SupportProcessSection() {
           <div className="relative mb-6 h-[60px] w-[60px] sm:h-[65px] sm:w-[65px] md:mb-8 md:h-[70px] md:w-[70px] lg:h-[80px] lg:w-[80px]">
             <Image
               src={"/about-page/church-icon.svg"}
-              alt="Church icon"
+              alt=""
               fill
               className="object-contain"
             />

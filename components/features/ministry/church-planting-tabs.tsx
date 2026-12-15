@@ -1,7 +1,5 @@
-// components/ChurchPlantingTabs.tsx
-"use client";
-
-import { Tabs, FeatureSection } from "@/components/ui";
+import { FeatureSection } from "@/components/ui/feature-section";
+import { Tabs } from "@/components/ui/tabs";
 
 export function ChurchPlantingTabs() {
   // Front Office Content
@@ -25,7 +23,7 @@ export function ChurchPlantingTabs() {
       />
       <FeatureSection
         headingText="관리 및 피드백"
-        bodyText="자문단은 개척자가 부딪힐 여러 가지 상황들에 직접적 피드백과 도움을 주고, 개척에 실패했다고 판단된 경우 이후 과정자치를 지도합니다. 하지만 자문팀이 성공했다고 판단되는 경우 자문단에 판단사항을 알리며, 교회 재정과 일부를 나누어 더 많은 교회를 돕도록 이끕니다."
+        bodyText="자문단은 개척자가 부딪힐 여러 가지 상황들에 직접적 피드백과 도움을 주고, 개척에 실패했다고 판단된 경우 이후 과정을 지도합니다. 하지만 자문팀이 성공했다고 판단되는 경우 자문단에 판단사항을 알리며, 교회 재정 일부를 나누어 더 많은 교회를 돕도록 이끕니다."
         labelText="셋"
         imageUrl="/ministry-page/front-3.webp"
         imageAlt="관리 및 피드백 이미지"
@@ -33,7 +31,7 @@ export function ChurchPlantingTabs() {
       />
       <FeatureSection
         headingText="프로세스 개선"
-        bodyText="교회와 자원하면서 그루는 더 많은 도시, 더 많은 지역에 교회를 개척할 수 있게 되고, 더 많은 노하우와 인력을 갖게 됩니다. 이로써 대한민국의 도시선교에 기여하는 기관이 됩니다."
+        bodyText="교회를 지원하면서 그루는 더 많은 도시, 더 많은 지역에 교회를 개척할 수 있게 되고, 더 많은 노하우와 인력을 갖게 됩니다. 이로써 대한민국의 도시선교에 기여하는 기관이 됩니다."
         labelText="넷"
         imageUrl="/ministry-page/front-4.webp"
         imageAlt="프로세스 개선 이미지"
@@ -50,7 +48,7 @@ export function ChurchPlantingTabs() {
         bodyText="대표와 자문단은 교회를 위한 좋은 교재, 프로그램 등을 만들어서 보급합니다. 보급된 교재 및 프로그램은 지원교회에 무료로 배포합니다."
         labelText="하나"
         imageUrl="/ministry-page/back-1.webp"
-        imageAlt="관리 및 피드백 이미지"
+        imageAlt="개척자 교육 이미지"
         imageOnRight={false}
       />
       <FeatureSection
@@ -58,12 +56,11 @@ export function ChurchPlantingTabs() {
         bodyText="유튜브 채널을 만들어서 사역을 홍보하고, 개척된 교회를 홍보합니다. 홍보된 교회는 그루의 지원을 받아서 변증이나 설교에 대한 지속적 강의를 듣습니다."
         labelText="둘"
         imageUrl="/ministry-page/back-2.webp"
-        imageAlt="프로세스 개선 이미지"
+        imageAlt="교회 홍보 이미지"
         imageOnRight={true}
       />
       <FeatureSection
         headingText="운영 지원"
-        bodyText=""
         subSections={[
           {
             title: "행정지원",
@@ -80,7 +77,7 @@ export function ChurchPlantingTabs() {
         ]}
         labelText="셋"
         imageUrl="/ministry-page/back-3.webp"
-        imageAlt="관리 및 피드백 이미지"
+        imageAlt="운영 지원 이미지"
         imageOnRight={false}
       />
     </div>
@@ -102,7 +99,7 @@ export function ChurchPlantingTabs() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <Tabs tabs={tabOptions} defaultTab="frontOffice" />
+      <Tabs tabs={tabOptions} defaultTab="frontOffice" label="지원 영역" />
     </div>
   );
 }

@@ -60,7 +60,8 @@ export default function GlobalError({
               onClick={() => reset()}
               style={{
                 borderRadius: "0.375rem",
-                backgroundColor: "#16a34a",
+                // 흰 글자 4.71:1 (globals.css의 brand-strong과 같은 값)
+                backgroundColor: "#058631",
                 padding: "0.75rem 1.5rem",
                 color: "white",
                 border: "none",

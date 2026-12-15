@@ -1,15 +1,23 @@
-"use client";
-
+import type { Metadata } from "next";
 import Image from "next/image";
-import { PageHeader } from "@/components/layout";
-import { AnimatedButton, InfoBox, Tabs } from "@/components/ui";
-import { FadeIn, StaggerContainer, StaggerItem } from "@/lib/motion";
+import { PageHeader } from "@/components/layout/page-header";
+import { AnimatedButton } from "@/components/ui/button";
+import { InfoBox } from "@/components/ui/info-box";
+import { Tabs } from "@/components/ui/tabs";
+import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/motion";
+import { siteConfig } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "후원안내",
+  description:
+    "도시를 밝힐 개척자들을 위한 후원자를 모십니다. 재정적 지원과 함께 개척자들과 교회를 섬기실 봉사자분들도 환영합니다.",
+};
 
 export default function GivePage() {
   // Tab 1 content - Physical Donations
   const physicalDonationsContent = (
     <div>
-      <StaggerContainer className="space-y-4" delay={0.2}>
+      <StaggerContainer className="space-y-4">
         <StaggerItem>
           <InfoBox
             heading="일시후원"
@@ -41,7 +49,7 @@ export default function GivePage() {
         <StaggerItem>
           <InfoBox
             heading="재산기부"
-            mainText="수도권 내외 인큐베이팅 센터 설립을 위해 후원자가 소유하고 있는 재산 일부(토지, 건물 등)를 후원하고, 이를 통해 그루가 선 정한 개척교회는 그 장소에서 초기 사역(최대 3년) 진행"
+            mainText="수도권 내외 인큐베이팅 센터 설립을 위해 후원자가 소유하고 있는 재산 일부(토지, 건물 등)를 후원하고, 이를 통해 그루가 선정한 개척교회는 그 장소에서 초기 사역(최대 3년) 진행"
           />
         </StaggerItem>
         <StaggerItem>
@@ -54,11 +62,7 @@ export default function GivePage() {
 
       <FadeIn>
         <div className="mt-16 mb-8 flex justify-center">
-          <AnimatedButton
-            onClick={() =>
-              window.open("https://pay.ongi.site/qr/Meyme144EzA1KHdg", "_blank")
-            }
-          >
+          <AnimatedButton href={siteConfig.links.donate} external>
             물질 후원하기
           </AnimatedButton>
         </div>
@@ -69,7 +73,7 @@ export default function GivePage() {
   // Tab 2 content - Business/Service Donations
   const serviceDonationsContent = (
     <div>
-      <FadeIn direction="left" delay="medium">
+      <FadeIn>
         <div className="mb-8 text-center">
           <p className="text-lg">
             그루(Grew)에 소속된 봉사자(최소 1년 이상)로서 필요에 따라 개척교회
@@ -78,7 +82,7 @@ export default function GivePage() {
         </div>
       </FadeIn>
 
-      <StaggerContainer className="space-y-4" delay={0.2}>
+      <StaggerContainer className="space-y-4">
         <StaggerItem>
           <InfoBox
             heading="미디어팀"
@@ -112,21 +116,14 @@ export default function GivePage() {
         <StaggerItem>
           <InfoBox
             heading="기타"
-            mainText="무엇이든 도움 수 있는 것이 생기면 돕고 싶음"
+            mainText="무엇이든 도울 수 있는 것이 생기면 돕고 싶음"
           />
         </StaggerItem>
       </StaggerContainer>
 
       <FadeIn>
         <div className="mt-16 mb-8 flex justify-center">
-          <AnimatedButton
-            onClick={() =>
-              window.open(
-                "https://docs.google.com/forms/d/1WJ3JwxnakQSAF51ZUXE3LYrLADzBVwxRmxSTcAScwuA",
-                "_blank",
-              )
-            }
-          >
+          <AnimatedButton href={siteConfig.links.volunteerForm} external>
             사역 후원하기
           </AnimatedButton>
         </div>
@@ -149,7 +146,7 @@ export default function GivePage() {
   ];
 
   return (
-    <main>
+    <div>
       <PageHeader backgroundImage={"/pageheaders/give-bg.webp"}>
         후원안내
       </PageHeader>
@@ -165,22 +162,24 @@ export default function GivePage() {
           <div className="flex flex-col items-center gap-10">
             <Image
               src="/give-page/love-hand.svg"
-              alt="Give Image"
+              alt=""
               width={97}
               height={97}
               className="size-[70px] sm:size-[97px]"
             />
-            <div className="flex items-center gap-4 rounded-2xl bg-[#F3F4F6] px-6 py-4 text-center text-sm font-bold break-keep sm:px-8 sm:py-5 sm:text-lg">
-              <span>국민은행</span>
-              <span>030301-04-203353</span>
-              <span>그루</span>
+            <div className="flex flex-wrap items-center justify-center gap-4 rounded-2xl bg-[#F3F4F6] px-6 py-4 text-center text-sm font-bold break-keep sm:px-8 sm:py-5 sm:text-lg">
+              <span>{siteConfig.bankAccount.bank}</span>
+              <span className="select-all">
+                {siteConfig.bankAccount.number}
+              </span>
+              <span>{siteConfig.bankAccount.holder}</span>
             </div>
           </div>
         </FadeIn>
       </section>
       <section className="container mx-auto max-w-6xl px-4 py-8">
-        <Tabs tabs={tabs} defaultTab="physical" />
+        <Tabs tabs={tabs} defaultTab="physical" label="후원 방법" />
       </section>
-    </main>
+    </div>
   );
 }

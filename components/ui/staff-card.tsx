@@ -1,4 +1,3 @@
-// StaffCard.tsx
 import Image from "next/image";
 
 export interface StaffMember {
@@ -15,7 +14,7 @@ export function StaffCard({ member }: { member: StaffMember }) {
       <div className="relative w-full" style={{ paddingBottom: "75%" }}>
         <Image
           src={member.imageSrc}
-          alt={`${member.name} profile`}
+          alt={member.name}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover object-center"
@@ -23,7 +22,7 @@ export function StaffCard({ member }: { member: StaffMember }) {
       </div>
       <div className="flex grow flex-col p-4">
         <div className="mb-2">
-          <span className="inline-block rounded bg-green-500 px-2 py-1 text-xs font-semibold text-white">
+          <span className="inline-block rounded bg-brand-strong px-2 py-1 text-xs font-semibold text-white">
             {member.badgeText}
           </span>
         </div>

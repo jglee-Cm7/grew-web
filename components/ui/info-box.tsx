@@ -19,14 +19,16 @@ export function InfoBox({
   children,
 }: InfoBoxProps) {
   return (
-    <div className="flex items-start rounded-lg border border-gray-200 bg-white p-6">
+    // 640px 미만에서는 제목을 위, 본문을 아래로 쌓아 본문이 상자 폭을 다 쓰게 한다.
+    // 그 이상에서는 기존처럼 제목 열(w-32) 옆에 본문을 둔다.
+    <div className="flex flex-col items-start gap-y-2 rounded-lg border border-gray-200 bg-white p-6 sm:flex-row sm:flex-wrap">
       {/* Left side - green heading */}
-      <div className="w-32 shrink-0">
-        <h3 className="font-medium text-[#27AF58]">{heading}</h3>
+      <div className="max-w-full shrink-0 sm:w-32">
+        <h3 className="font-medium text-brand-strong">{heading}</h3>
       </div>
 
       {/* Right side - content */}
-      <div className="flex-1">
+      <div className="w-full min-w-0 sm:w-auto sm:grow sm:basis-24">
         {/* Main text if provided */}
         {mainText && <p className="text-gray-800">{mainText}</p>}
 
