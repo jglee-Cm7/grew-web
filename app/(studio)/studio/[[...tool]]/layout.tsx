@@ -13,14 +13,11 @@ export const metadata: Metadata = {
 
 export const viewport = studioViewport;
 
+// <html>, <body>는 app/layout.tsx가 렌더한다. 사이트의 globals.css는 불러오지 않는다.
 export default function StudioLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <html lang="ko">
-      <body style={{ margin: 0 }}>{children}</body>
-    </html>
-  );
+  return children;
 }

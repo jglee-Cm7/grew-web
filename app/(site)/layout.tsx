@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/nav-bar";
-import { NavThemeProvider } from "@/components/layout/nav-theme";
-import { MotionProvider } from "@/components/providers/motion-provider";
+import { SiteShell } from "@/components/layout/site-shell";
 
 import "../globals.css";
 
@@ -35,34 +32,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default function SiteLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <html lang="ko">
-      <body className="flex min-h-screen flex-col">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-md focus:bg-white focus:px-4 focus:py-3 focus:text-gray-900 focus:shadow"
-        >
-          본문 바로가기
-        </a>
-        <MotionProvider>
-          <NavThemeProvider>
-            <Navbar />
-            <main
-              id="main-content"
-              tabIndex={-1}
-              className="flex-1 focus:outline-none"
-            >
-              {children}
-            </main>
-            <Footer />
-          </NavThemeProvider>
-        </MotionProvider>
-      </body>
-    </html>
-  );
+  return <SiteShell>{children}</SiteShell>;
 }
