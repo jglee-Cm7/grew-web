@@ -1,2 +1,59 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
+@theme {
+  /* 강한 ease-out: 진입, 퇴장, 누름 */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  /* iOS 서랍 곡선: 전체 화면 메뉴 열기 */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --animate-enter-up: enter-up 450ms var(--ease-out-strong) both;
+  --animate-enter-down: enter-down 400ms var(--ease-out-strong) both;
+  --animate-fade-in: fade-in 200ms var(--ease-out-strong) both;
+
+  @keyframes enter-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  @keyframes enter-down {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* 고정 헤더(64px) 아래로 포커스, 앵커, scrollIntoView 대상이 숨지 않게 */
+html {
+  scroll-padding-top: 5rem;
+}
+
+/* 레이아웃은 그대로 두고 누를 수 있는 영역만 넓힌다.
+   기본 44x44, 이웃과 겹치는 곳은 --hit-w / --hit-h로 줄인다. */
+@utility hit-area {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--hit-w, 44px));
+    height: max(100%, var(--hit-h, 44px));
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter-up,
+  .animate-enter-down {
+    animation-name: fade-in;
+    animation-duration: 200ms;
+  }
+}

@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
-import { Navbar, Footer } from "@/components/layout";
-import Script from "next/script";
+import { Footer } from "@/components/layout/footer";
+import { Navbar } from "@/components/layout/nav-bar";
+import { NavThemeProvider } from "@/components/layout/nav-theme";
+import { MotionProvider } from "@/components/providers/motion-provider";
 
 import "../globals.css";
 
 export const metadata: Metadata = {
-  title: "그루Grew - Church Planting for Cities",
+  metadataBase: new URL("https://grew.or.kr"),
+  title: {
+    default: "그루Grew - Church Planting for Cities",
+    template: "%s | 그루Grew",
+  },
   description: "대한민국 도시에 그루와 함께하는 교회와 공동체",
   keywords: "교회, 그루, 도시, 교회개척, 공동체, 신앙",
   authors: [{ name: "그루Grew" }],
@@ -13,27 +19,20 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.svg",
   },
+  // "./"는 metadataBase와 현재 경로로 풀리므로 페이지마다 자기 주소가 canonical / og:url이 된다.
+  alternates: {
+    canonical: "./",
+  },
+  // title, description, images는 각 페이지 metadata와 opengraph-image에서 이어받는다.
   openGraph: {
-    title: "그루Grew - Church Planting for Cities",
-    description: "대한민국 도시에 그루와 함께하는 교회와 공동체",
-    url: "https://grew.or.kr",
+    url: "./",
     siteName: "그루Grew",
     locale: "ko_KR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "그루Grew - Church Planting for Cities",
-    description: "대한민국 도시에 그루와 함께하는 교회와 공동체",
   },
-  alternates: {
-    canonical: "https://grew.or.kr",
-  },
-};
-
-export const viewport = {
-  width: "device-width",
-  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -43,19 +42,26 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko">
-      <head>
-        <Script
-          type="text/javascript"
-          src={`//dapi.kakao.com/v2/maps/sdk.js?appkey=${process.env.NEXT_PUBLIC_KAKAO_JAVASCRIPT_APP_KEY}&libraries=services,clusterer&autoload=false`}
-        ></Script>
-
-        <meta httpEquiv="Content-Type" content="text/html; charset=utf-8" />
-        <link rel="icon" href="/favicon.ico" />
-      </head>
       <body className="flex min-h-screen flex-col">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-md focus:bg-white focus:px-4 focus:py-3 focus:text-gray-900 focus:shadow"
+        >
+          본문 바로가기
+        </a>
+        <MotionProvider>
+          <NavThemeProvider>
+            <Navbar />
+            <main
+              id="main-content"
+              tabIndex={-1}
+              className="flex-1 focus:outline-none"
+            >
+              {children}
+            </main>
+            <Footer />
+          </NavThemeProvider>
+        </MotionProvider>
       </body>
     </html>
   );
