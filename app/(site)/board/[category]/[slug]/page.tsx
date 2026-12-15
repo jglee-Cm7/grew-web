@@ -15,6 +15,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
+import { JsonLd, organizationRef } from "@/components/seo/json-ld";
 import {
   BOARD_CATEGORIES,
   BOARD_CATEGORY_SLUGS,
@@ -24,6 +25,7 @@ import { boardPostHref } from "@/components/features/board/href";
 import { BackToListLink } from "@/components/features/board/list-state";
 import { formatDate } from "@/lib/format";
 import { urlFor } from "@/lib/sanity/client";
+import { siteConfig } from "@/lib/site";
 import { getPostBySlug, getPostParams } from "@/lib/sanity/queries";
 import type { PostImageBlock } from "@/lib/sanity/types";
 
@@ -119,7 +121,7 @@ export async function generateMetadata({
       title,
       description,
       url: boardPostHref(categorySlug, post.slug.current),
-      siteName: "그루 Grew",
+      siteName: siteConfig.name,
       locale: "ko_KR",
       publishedTime: post.publishedAt,
       authors: post.author ? [post.author] : undefined,
@@ -152,6 +154,25 @@ export default async function PostPage({ params }: PostPageProps) {
 
   const { category, prev, next } = post;
 
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt || undefined,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt ?? post.publishedAt,
+    author: post.author
+      ? { "@type": "Person", name: post.author }
+      : organizationRef,
+    publisher: organizationRef,
+    image: post.firstImage
+      ? urlFor(post.firstImage).width(1200).url()
+      : undefined,
+    mainEntityOfPage: `${siteConfig.url}${boardPostHref(categorySlug, post.slug.current)}`,
+    articleSection: category.title,
+    inLanguage: "ko-KR",
+  };
+
   // 헤더 배경: CMS 이미지가 없으면 카테고리별 기본 이미지
   const headerImage = category.headerImage
     ? urlFor(category.headerImage).width(1920).url()
@@ -164,6 +185,7 @@ export default async function PostPage({ params }: PostPageProps) {
       </PageHeader>
 
       <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+        <JsonLd data={articleJsonLd} />
         {/* 목록으로 돌아가기 (마지막으로 본 페이지/검색 상태 유지) */}
         <BackToListLink categorySlug={categorySlug} />
 

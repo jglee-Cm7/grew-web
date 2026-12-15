@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JsonLd, organizationJsonLd } from "@/components/seo/json-ld";
 import { AboutSection } from "@/components/features/main/about-section";
 import { GiveSection } from "@/components/features/main/give-section";
 import { HeroSection } from "@/components/features/main/hero-section";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 export default function MainPage() {
   return (
     <div>
+      <JsonLd data={organizationJsonLd} />
       <HeroSection />
       <AboutSection />
       <LocationSection />
